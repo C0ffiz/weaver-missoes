@@ -273,6 +273,71 @@ T.test("todo passo da campanha existe no jogo: receita, item, criatura, figura e
     end
 end)
 
+T.test("drops: tudo o que é para matar diz o que larga, e o que está escrito bate com o jogo", function()
+    H.loot()
+    local D, U = require("weaver_missoes/drops"), require("weaver_missoes/comum")
+    local C, P = require("weaver_missoes/campanha"), require("weaver_missoes/personagens")
+    local function known(e, where)
+        T.ok(e.name ~= nil and e.name ~= e.item, where .. ", sem nome: " .. e.item)
+        T.ok(e.plan or TheSim:AtlasContains(e.atlas, e.tex), where .. ", sem figura: " .. e.item)
+        T.ok(e.n:find("^%d+%%?$") or e.n:find("^%d+%-%d+$"), where .. ": " .. e.n)
+    end
+    for name, def in pairs(D.criaturas) do
+        for _, t in ipairs(def.tabela or def.mais == nil and { name } or {}) do
+            T.ok(LootTables[t] ~= nil, "tabela: " .. t)
+        end
+        T.ok(STRINGS.NAMES[name:upper()] ~= nil or name == "moose", "nome: " .. name)
+        local loot = D.of(name)
+        T.eq(#loot.best, #(def.bons or {}), name .. ": um dos bons não sai mais dele")
+        T.ok(#loot.best + #loot.rest > 0, name)
+        for _, list in ipairs({ loot.best, loot.rest, loot.inside ~= nil and loot.inside.list or {} }) do
+            for _, e in ipairs(list) do known(e, name) end
+        end
+        for _, e in ipairs(loot.best) do T.ok(e.why ~= nil, "sem o para quê: " .. e.item) end
+    end
+    for item, why in pairs(D.serve) do
+        for _, r in ipairs(type(why) == "table" and why or {}) do
+            local uses = false
+            for _, v in ipairs(AllRecipes[r].ingredients) do uses = uses or v.type == item end
+            T.ok(uses, r .. " não leva " .. item)
+        end
+    end
+    -- quem é apontado por um material larga mesmo aquilo, e os de um grupo largam o mesmo
+    for _, line in ipairs(D.de) do
+        for i = 2, #line do
+            local c = D.who({ line[1] })[i - 1]
+            T.ok(c.list[1].want or line[1] == "gears", line[1])
+            for _, e in ipairs(c.list) do known(e, line[1]) end
+            for _, who in ipairs(c.who) do
+                T.eq(#D.card(who).list, #c.list, who .. " não larga o mesmo que o grupo")
+                local _, tex = U.creature_icon(who)
+                T.eq(tex, who .. ".tex", "figura")
+            end
+        end
+    end
+    for _, l in ipairs(C.trilhas) do
+        for _, x in ipairs(l.rotas or { l }) do
+            for _, f in ipairs(x.fases) do
+                for _, p in ipairs(f.passos) do
+                    T.ok(p.kill == nil or D.criaturas[p.kill] ~= nil, "sem drops: " .. tostring(p.kill))
+                    T.ok(p.alvo == nil or D.criaturas[p.alvo[1]] ~= nil, "sem drops: " .. tostring(p.alvo and p.alvo[1]))
+                end
+            end
+        end
+    end
+    -- o que o jogo decide por código, e está escrito à mão: mudou lá, este teste avisa
+    for _, x in ipairs({ { "spider", 'AddRandomLoot("silk", .5)' }, { "spider", 'AddRandomLoot("monstermeat", 1)' }, { "pigman", 'AddRandomLoot("meat", 3)' },
+        { "bee", 'AddRandomLoot("stinger", 5)' }, { "butterfly", 'AddRandomLoot("butter", 0.1)' }, { "beehive", '{ "honey", "honey", "honey", "honeycomb" }' },
+        { "stalker", 'AddChanceLoot("skeletonhat", 1)' }, { "stalker", 'AddChanceLoot("armorskeleton", 1)' }, { "minotaur", '{item = {"thulecite"}, count = {8, 14}}' },
+        { "minotaur", 'if not WORLDSTATETAGS.GetTagEnabled("ATRIUM_KEY_FOUND")' }, { "minotaur", '{item = {"greengem"}, count = {2, 3}}' }, { "shadowchesspieces", 'table.insert(loot, "shadowheart")' }, { "sharkboi", "local MAX_TRADES = 5" }, { "crabking", "SpawnPrefab(socket.itemprefab)" },
+        { "toadstool", 'math.random() < .33 and "mushroom_light2_blueprint"' }, { "lunarthrall_plant", '"lunarplant_husk",\n    "lunarplant_husk",\n    "plantmeat"' },
+        { "koalefant", '"meat","trunk_winter"}' }, { "klaus", '"monstermeat",\n    "charcoal",' } }) do
+        T.ok(HOST.read("scripts/prefabs/" .. x[1] .. ".lua"):gsub("\r", ""):find(x[2], 1, true), x[1] .. " mudou: " .. x[2])
+    end
+    T.ok(HOST.read("scripts/components/klaussackloot.lua"):find("if math.random() < .1 then", 1, true))
+    T.ok(HOST.read("scripts/stategraphs/SGmalbatross.lua"):find("for i=1,24-inst.feathers do", 1, true))
+end)
+
 T.test("clicar na caixinha marca com o check verde, e clicar de novo desfaz", function()
     wake()
     over()

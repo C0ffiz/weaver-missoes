@@ -8,6 +8,7 @@ local Screen = require("widgets/screen")
 local Image = require("widgets/image")
 local ImageButton = require("widgets/imagebutton")
 local U = require("weaver_missoes/comum")
+local Drops = require("weaver_missoes/drops")
 local tr = require("weaver_missoes/idioma").tr
 
 local GOLD, FOCUS, TEXT, DIM, GREEN = U.GOLD, U.FOCUS, U.TEXT, U.DIM, U.GREEN
@@ -494,6 +495,14 @@ local function say(s, str, y, size, c, lines)
     return y - label(s, str, SX, y, SW, size, c, lines or 4).h
 end
 
+-- título de uma parte, com um fio até a borda
+local function section(s, str, y, c)
+    local t = label(s, str, SX, y, SW, 17, c, 1, HEADERFONT)
+    local x = SX + t.w + 14
+    U.rect(s, (x + SX + SW) / 2, y - t.h / 2 - 1, SX + SW - x, 2, U.shade(c, .45))
+    return y - t.h - 8
+end
+
 -- figura à esquerda; ao lado, o nome, a melhor hora e a situação
 local function heading(s, name, when, state, a, c)
     local x, w = 130, SIDE - 144
@@ -541,6 +550,9 @@ function Path:AboutStep(s, p, a)
     if p.skill then
         y = say(s, tr("Pede uma habilidade da sua árvore."), y, 17, a) - 12
     end
+    if p.kill ~= nil then
+        y = self:Loot(s, Drops.of(p.kill), y, U.theme_of(p.fase))
+    end
     if done then
         return
     end
@@ -551,15 +563,118 @@ function Path:AboutStep(s, p, a)
         list = { e }
     end
     if list ~= nil and #list > 0 then
-        y = say(s, e ~= nil and tr("Na mão e na mochila") or tr("Materiais, na mão e na mochila"), y, 17, DIM) - 6
+        y = section(s, e ~= nil and tr("Na mão e na mochila") or tr("Materiais, na mão e na mochila"), y, a)
         y = y - U.grid(s, list, SX - 12, y, SW + 16) - 16
     end
-    say(s, not self.open and p.fase.trilha ~= nil and tr("Trancada até completar os Primeiros dias.")
+    local how = label(s, not self.open and p.fase.trilha ~= nil and tr("Trancada até completar os Primeiros dias.")
         or p.craft ~= nil and tr("Marca sozinho quando você fabrica ou já tem um.")
         or p.have ~= nil and tr("Marca sozinho quando você junta tudo.")
         or p.kill ~= nil and tr("Marca sozinho se morrer perto de você. Se outro jogador vencer longe, clique no quadrado.")
         or (p.near ~= nil or p.proof ~= nil or p.cave) and tr("Marca sozinho quando o jogo mostra. Se não marcar, clique no quadrado.")
-        or tr("O jogo não avisa este: clique no quadrado quando terminar."), y, 17, DIM, 5)
+        or tr("O jogo não avisa este: clique no quadrado quando terminar."), SX, 0, SW, 17, DIM, 5)
+    if p.kill == nil then
+        y = self:Prey(s, p, list, y, a, how.h + 16)
+    end
+    how:SetPosition(SX + (how.w + 6) / 2, y - (how.h + 2) / 2)
+end
+
+-- O que um boss larga: os itens que valem a luta em faixas, com o para quê; o resto em grade.
+function Path:Loot(s, loot, y, theme)
+    local a = theme.accent
+    y = section(s, loot.title, y, a)
+    for _, e in ipairs(loot.best) do
+        local back = U.rect(s, 0, 0, 1, 1, theme.dark)
+        local edge = U.rect(s, 0, 0, 1, 1, a)
+        local n = label(s, e.n, 0, 0, 80, 19, e.lo == 0 and a or TEXT, 1, HEADERFONT)
+        local name = label(s, e.name, SX + 64, y - 6, SW - 64 - n.w - 22, 18, FOCUS, 2)
+        local h = 6 + name.h
+        if e.why ~= nil then
+            h = h + 1 + label(s, e.why, SX + 64, y - h - 1, SW - 74, 15, TEXT, 3).h
+        end
+        h = math.max(54, h + 7)
+        n:SetPosition(SX + SW - 10 - n.w / 2, y - 6 - name.h / 2)
+        back:SetSize(SW, h)
+        back:SetPosition(SX + SW / 2, y - h / 2)
+        edge:SetSize(3, h)
+        edge:SetPosition(SX + 1.5, y - h / 2)
+        U.icon(s, "images/hud.xml", "inv_slot.tex", SX + 33, y - h / 2, 48)
+        U.item(s, e, SX + 33, y - h / 2, 38)
+        y = y - h - 5
+    end
+    if #loot.rest > 0 then
+        y = y - 3
+        y = y - U.loot(s, loot.rest, SX, y, SW, 2, a)
+    end
+    if loot.inside ~= nil and #loot.inside.list > 0 then
+        y = section(s, loot.inside.name, y - 8, a)
+        y = y - U.loot(s, loot.inside.list, SX, y, SW, 2, a)
+    end
+    if loot.note ~= nil then
+        y = say(s, loot.note, y - 6, 15, DIM)
+    end
+    return y - 14
+end
+
+-- Quem matar para conseguir os materiais do passo, um cartão para cada. room: o espaço que o
+-- texto do fim ocupa; o cartão que não couber fica de fora.
+function Path:Prey(s, p, list, y, a, room)
+    local items = {}
+    for _, e in ipairs(list or {}) do
+        items[#items + 1] = e.type
+        for _, r in ipairs(e.raw or {}) do
+            items[#items + 1] = r.type
+        end
+    end
+    local cards = Drops.who(items, p.alvo)
+    if #cards == 0 then
+        return y
+    end
+    local top, box = y, s:AddChild(Widget("quem"))
+    y = section(box, tr("Quem larga"), y, a)
+    for i, c in ipairs(cards) do
+        local w = box:AddChild(Widget("cartao"))
+        local h = self:Beast(w, c, a)
+        if y - h < -H + room then
+            local last = i > 1 and w or box
+            last:Kill()
+            return i > 1 and y - 11 or top
+        end
+        w:SetPosition(SX, y)
+        y = y - h - 5
+    end
+    return y - 11
+end
+
+-- o cartão: figuras, nome, vida e drops; devolve a altura
+function Path:Beast(w, c, a)
+    local back, edge = U.rect(w, 0, 0, 1, 1, { .15, .115, .08, 1 }), U.rect(w, 0, 0, 1, 1, a)
+    local size = #c.who > 2 and 40 or 52
+    local x = 12
+    for _, who in ipairs(c.who) do
+        local atlas, tex = U.creature_icon(who)
+        U.icon(w, atlas, tex, x + size / 2, -8 - size / 2, size)
+        x = x + size + 4
+    end
+    x = x + 6
+    local life = label(w, c.health ~= nil and tr("Vida {1}", c.health) or "", 0, 0, 130, 15, DIM)
+    life:SetPosition(SW - 10 - life.w / 2, -8 - life.h / 2)
+    local name = label(w, c.name, x, -7, SW - x - life.w - 20, 17, FOCUS, 3)
+    local h = 7 + name.h + 5
+    if #c.who < 3 then
+        h = h + U.loot(w, c.list, x, -h, SW - x - 4, #c.who == 1 and 2 or 1, a)
+    else
+        h = math.max(h, 8 + size + 5)
+        h = h + U.loot(w, c.list, 10, -h, SW - 16, 2, a)
+    end
+    if c.note ~= nil then
+        h = h + 3 + label(w, c.note, 14, -h - 3, SW - 28, 15, DIM, 3).h
+    end
+    h = math.max(size + 16, h + 6)
+    back:SetSize(SW, h)
+    back:SetPosition(SW / 2, -h / 2)
+    edge:SetSize(3, h)
+    edge:SetPosition(1.5, -h / 2)
+    return h
 end
 
 ------------------------------------------------------------------

@@ -5,10 +5,11 @@ O que sustenta as missões do mod: pesquisa em guias e na wiki, conferida nos ar
 | Arquivo | Para quê |
 | --- | --- |
 | [ROTAS.md](ROTAS.md) | todas as fases e passos, como estão no mod. **Gerado**: não edite, rode `python guias/gerar_rotas.py` |
+| [DROPS.md](DROPS.md) | o que cada boss e monstro larga. **Gerado** pelo mesmo script |
 | [01-do-inicio-ao-fim.md](01-do-inicio-ao-fim.md) | o que fazer em cada estação, e por que nesta ordem |
 | [02-rota-das-sombras.md](02-rota-das-sombras.md) | do Porcosomem à Abominação Umbral |
 | [03-rota-lunar.md](03-rota-lunar.md) | da ilha lunar ao Herdeiro Celestial |
-| [04-chefes.md](04-chefes.md) | vida, quando aparece e o que larga |
+| [04-chefes.md](04-chefes.md) | vida, quando aparece e o principal que larga |
 | [05-personagens.md](05-personagens.md) | o caminho próprio de cada um |
 
 Nos textos, **[jogo]** marca o que foi confirmado no código e **[guia]** o que só foi lido em guia ou na wiki e vale testar.
@@ -16,8 +17,8 @@ Nos textos, **[jogo]** marca o que foi confirmado no código e **[guia]** o que 
 ## Quando o jogo mudar
 
 1. Leia as notas em <https://kleiforums.com/game-updates/dst/>. Procure chefes, receitas, o nome "quest" e mudanças em personagem.
-2. Rode os testes do mod: eles acusam receita, item, criatura ou figura que deixou de existir.
-3. Corrija `campanha.lua` ou `personagens.lua`, depois estes guias, e gere `ROTAS.md` de novo.
+2. Rode os testes do mod: eles acusam receita, item, criatura ou figura que deixou de existir, e drop que mudou.
+3. Corrija `campanha.lua` ou `personagens.lua`, depois estes guias, e gere `ROTAS.md` e `DROPS.md` de novo.
 
 ## Fontes
 

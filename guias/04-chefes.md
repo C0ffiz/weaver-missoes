@@ -1,6 +1,6 @@
 # Chefes
 
-Vida conferida em `tuning.lua` **[jogo]**. O que larga vem das tabelas de cada um **[jogo]**.
+Vida conferida em `tuning.lua` **[jogo]**. O que larga vem das tabelas de cada um **[jogo]**; a lista inteira está em [DROPS.md](DROPS.md).
 
 | Chefe | Vida | Quando e onde | O que interessa |
 | --- | --- | --- | --- |

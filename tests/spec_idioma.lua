@@ -84,6 +84,9 @@ T.test("segue o idioma do jogo, com tudo traduzido", function()
             T.ok(keys[p.dica] and (p.txt == nil or keys[p.txt]), "sem tradução: " .. tostring(p.dica))
         end
     end
+    local D = require("weaver_missoes/drops")
+    for item, why in pairs(D.serve) do T.ok(type(why) == "table" or keys[why], "sem tradução: " .. item) end
+    for who, def in pairs(D.criaturas) do T.ok((def.nota == nil or keys[def.nota]) and (def.titulo == nil or keys[def.titulo]), "sem tradução: " .. who) end
     local info = KnownModIndex:GetModInfo(MOD)
     T.ok(info.name:find("^Weaver ") ~= nil and #info.configuration_options == 2)
     T.eq(info.configuration_options[2].options[1].description, ({
@@ -165,9 +168,11 @@ T.test("a dica cabe na tela, em todos os passos", function()
 end)
 
 T.test("tela cheia: os textos cabem nos seus lugares e no menu lateral", function()
+    H.loot()
     board:Path("base")
     step()
     local s = TheFrontEnd:GetActiveScreen()
+    local L, Drops = require("weaver_missoes/idioma"), require("weaver_missoes/drops")
     local function cut(root, where)
         for _, t in ipairs(H.texts(root)) do T.ok(not t:find("...", 1, true), where .. " cortado: " .. t) end
     end
@@ -180,11 +185,28 @@ T.test("tela cheia: os textos cabem nos seus lugares e no menu lateral", functio
         for _, c in pairs(w.children) do y = math.min(y, low(c)) end
         return y
     end
-    for _, n in ipairs(s.nodes) do
-        s:Describe(n)
-        cut(s.side, n.p.id)
-        T.ok(low(s.side) > -636, n.p.id .. ": passa do fim do menu")
+    local U = require("weaver_missoes/comum")
+    local function describe(s, mine)
+        for _, n in ipairs(s.nodes) do
+            if not mine or n.p.char ~= nil then
+                s:Describe(n)
+                cut(s.side, n.p.id)
+                T.ok(low(s.side) > -636, n.p.id .. ": passa do fim do menu")
+                T.eq(table.contains(H.texts(s.side), L.tr(n.p.kill == "sharkboi" and "O que ele dá em troca de peixes" or "O que larga")), n.p.kill ~= nil, n.p.id)
+                -- nenhum monstro ficou de fora por falta de espaço
+                local items = { n.p.have }
+                for _, e in ipairs(n.p.craft ~= nil and U.needs(ThePlayer, AllRecipes[n.p.craft]) or {}) do
+                    items[#items + 1] = e.type
+                    for _, r in ipairs(e.raw or {}) do items[#items + 1] = r.type end
+                end
+                for _, c in ipairs(n.p.kill == nil and not s.jornada:is_done(n.p) and Drops.who(items, n.p.alvo) or {}) do
+                    local all = table.concat(H.texts(s.side), "|"):gsub("[ \n]+", " ")
+                    T.ok(all:find(c.name, 1, true), n.p.id .. ", faltou " .. c.name)
+                end
+            end
+        end
     end
+    describe(s)
     for _, f in ipairs(s.jornada.fases) do
         s:Describe({ f = f, x = 0 })
         cut(s.side, f.id)
@@ -198,10 +220,26 @@ T.test("tela cheia: os textos cabem nos seus lugares e no menu lateral", functio
     end
     s:Move()
     if HOST.shots then
-        s:Describe(s.nodes[12])
+        for _, n in ipairs(s.nodes) do
+            if n.p.kill == "crabking" then -- o que tem mais drops
+                s:GoTo(n.p, true)
+                s:Describe(n)
+            end
+        end
         step(.5)
         shot("caminho-" .. require("weaver_missoes/idioma").code)
     end
     s:Close()
     step()
+    -- os passos próprios de cada personagem
+    for char in pairs(require("weaver_missoes/personagens")) do
+        H.enter(char)
+        board = H.board
+        board:Path("base")
+        step()
+        s = TheFrontEnd:GetActiveScreen()
+        describe(s, true)
+        s:Close()
+        step()
+    end
 end)

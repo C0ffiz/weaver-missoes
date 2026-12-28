@@ -170,6 +170,22 @@ function H.key(k)
     H.step()
 end
 
+-- No jogo, cada criatura registra a tabela do que larga quando o arquivo dela carrega. Aqui, lê
+-- do texto dos arquivos, sem carregar as criaturas.
+function H.loot()
+    local out = {}
+    for file in ("deerclops dragonfly beequeen moose eyeofterror antlion bearger malbatross toadstool daywalker daywalker_pillar "
+        .. "minotaur rocky_boss bat_boss worm_boss charlie_boss shrouden crabking alterguardian_phase1 alterguardian_phase3 "
+        .. "alterguardian_phase3dead warg wagboss_robot alterguardian_phase4_lunarrift hound walrus tentacle lightninggoat slurper "
+        .. "knight rook bishop shadowcreature chest_mimic shadowthrall_hands shadowthrall_horns shadowthrall_wings moonbutterfly"):gmatch("%S+") do
+        for call in assert(HOST.read("scripts/prefabs/" .. file .. ".lua"), file):gmatch("SetSharedLootTable(%b())") do
+            local name, list = assert(loadstring("return " .. call:sub(2, -2)))()
+            out[name] = list
+        end
+    end
+    rawset(_G, "LootTables", out)
+end
+
 -- o mouse da bancada passa a ser H.mouse; chame depois de boot_game
 function H.use_mouse()
     local sim = getmetatable(TheSim).__index

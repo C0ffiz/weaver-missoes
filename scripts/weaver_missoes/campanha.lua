@@ -15,6 +15,7 @@
 -- O nome da receita, item, criatura ou figura é também a identidade do passo: não repita.
 -- txt: nome do passo, quando o do item não basta; name: chave do nome da criatura, se for outra.
 -- dica: por quê e como; [prefab] vira o nome que o jogo dá àquilo, no idioma do jogador.
+-- alvo = { criaturas }: quem matar por este passo, quando os materiais da receita não dizem (drops.lua).
 -- icon: figura do álbum do jogo. opt: não conta para terminar a fase.
 -- Numa fase, opt = true só avisa que ela inteira é dispensável.
 -- est e dia são ESTIMATIVAS, para o jogador saber a melhor hora; nada depende deles.
@@ -38,7 +39,7 @@ return {
         { id = "sobrevivencia", nome = "Sobrevivência", fases = {
             { id = "status", nome = "Fome, vida e sanidade", est = "autumn", dia = { 3, 12 },
               porque = "Os três caem todo dia. Tenha um jeito de recuperar cada um.", passos = {
-                { craft = "trap", dica = "Fome: ponha numa toca de coelho e volte depois. É carne todo dia." },
+                { craft = "trap", alvo = { "rabbit" }, dica = "Fome: ponha numa toca de coelho e volte depois. É carne todo dia." },
                 { craft = "healingsalve", dica = "Vida: cura 20. A glândula vem das aranhas; a cinza, de algo queimado." },
                 { craft = "flowerhat", dica = "Sanidade: sobe aos poucos enquanto ela está na cabeça." },
                 { craft = "tophat", opt = true, dica = "Sobe mais a sanidade e dura oito dias. Depois a magia pede uma." },
@@ -170,7 +171,7 @@ return {
                 { id = "porcosomem", nome = "Pedra e chave", dia = { 36, 60 },
                   porque = "Os dois vivem embaixo da terra. Um ensina a armadura, o outro guarda a chave.", passos = {
                     { kill = "daywalker", proof = { "chesspiece_daywalker_sketch", "armordreadstone_blueprint", "dreadstonehat_blueprint" }, dica = "10.000 de vida, preso nas cavernas. Quebre os três pilares para soltá-lo: deles sai [dreadstone]. Ele ensina a próxima armadura." },
-                    { craft = "armordreadstone", dica = "Conserta-se sozinha, gastando a sua sanidade. O [horrorfuel] que ele larga dá para uma." },
+                    { craft = "armordreadstone", alvo = { "daywalker" }, dica = "Conserta-se sozinha, gastando a sua sanidade. O [horrorfuel] que ele larga dá para uma." },
                     { kill = "minotaur", proof = { "minotaurhorn", "atrium_key", "chesspiece_minotaur_sketch" }, dica = "10.000 de vida, no labirinto das ruínas. Guarda a chave do átrio." },
                 } },
                 { id = "tecelao", nome = "O Tecelão", est = "summer", dia = { 56, 75 },

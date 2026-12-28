@@ -98,6 +98,14 @@ function U.own(parent, name, x, y, size)
     return U.icon(parent, "images/" .. name .. ".xml", name .. ".tex", x, y, size)
 end
 
+-- um item largado; projeto é a figura do que ele ensina, com um papel no canto
+function U.item(parent, e, x, y, size)
+    U.icon(parent, e.atlas, e.tex, x, y, size)
+    if e.plan then
+        U.icon(parent, GetInventoryItemAtlas("blueprint_rare.tex"), "blueprint_rare.tex", x + size * .3, y - size * .28, size * .55)
+    end
+end
+
 function U.rect(parent, x, y, w, h, c)
     local i = parent:AddChild(Image("images/global.xml", "square.tex"))
     i:SetClickable(false)
@@ -363,6 +371,39 @@ function U.grid(parent, list, x, y, w)
     end
     show(list)
     return y - top, show
+end
+
+-- Os drops em grade, "[figura] 6-7 Carne", em cols colunas; quem não cai sempre mostra a
+-- chance, na cor c. Devolve a altura.
+function U.loot(parent, list, x, y, w, cols, c)
+    local cw, top, counts, wide = w / cols, y, {}, 0
+    for i, e in ipairs(list) do
+        counts[i] = U.label(parent, e.n, 0, 0, 80, 17, e.lo == 0 and c or U.TEXT)
+        wide = math.max(wide, counts[i].w)
+    end
+    local at = 34 + wide + 10 -- os nomes, na mesma coluna em todas as linhas
+    for i = 1, #list, cols do
+        local h, cells = 30, {}
+        for k = 0, cols - 1 do
+            local e = list[i + k]
+            if e ~= nil then
+                cells[k] = U.label(parent, e.name, 0, 0, cw - at - 8, 15, e.want and U.TEXT or U.DIM, 3)
+                h = math.max(h, cells[k].h + 4)
+            end
+        end
+        for k, n in pairs(cells) do
+            local left, mid, count = x + k * cw, top - h / 2, counts[i + k]
+            U.icon(parent, "images/hud.xml", "inv_slot.tex", left + 14, mid, 28)
+            U.item(parent, list[i + k], left + 14, mid, 23)
+            count:SetPosition(left + 34 + (count.w + 6) / 2, mid)
+            n:SetPosition(left + at + (n.w + 6) / 2, mid)
+            if k > 0 then
+                U.rect(parent, left - 6, mid, 2, h - 8, { 1, .95, .8, .28 })
+            end
+        end
+        top = top - h
+    end
+    return y - top
 end
 
 -- a conta de um recurso bruto, na linha de baixo e sem figura: a dele já está no título

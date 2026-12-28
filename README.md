@@ -15,7 +15,7 @@ Mod de *Don't Starve Together*: o caminho do primeiro dia ao fim do jogo, em tr�
 - **Marca sozinho.** Fabricou, juntou, vestiu, há uma estrutura por perto, a criatura morreu perto ou deixou no chão algo que prova. Vale até para um caminho ainda trancado. O que outro jogador fez longe, o clique marca. O que o jogador desmarca não volta sozinho.
 - **Janelas.** Ficam em fila no topo; arraste pelo título para outro lugar. Passar o mouse não faz nada: um clique ativa a janela (e só isso), outro fora dela a deixa parada. As setas passeiam pelas fases, o canto de baixo muda o tamanho e `⌃` minimiza: sobra o desenho do caminho, com quantos passos faltam. **−**, **+** e a opacidade valem para todas; a 100% o fundo é opaco. `N` minimiza tudo e depois devolve o que estava aberto.
 - **Recursos.** `+4 [figura] 0/4 Tora`: em branco, o que está na mão e na mochila; em laranja, quanto do que falta está em volta, no chão ou para colher (árvore e pedra só entram se você tem a ferramenta). Passe o mouse para ver quanto há nos baús.
-- **Tela cheia.** A faixa de baixo de cada janela a abre: primeiros dias em cima, três raias embaixo, e a dos bosses se abre em sombras e lunar. Clicar num quadrado marca ou desmarca. Com o mouse em cima, a descrição abre num menu lateral, do lado oposto. É lá que se recomeça a campanha e se devolvem as janelas ao lugar.
+- **Tela cheia.** A faixa de baixo de cada janela a abre: primeiros dias em cima, três raias embaixo, e a dos bosses se abre em sombras e lunar. Clicar num quadrado marca ou desmarca. Com o mouse em cima, a descrição abre num menu lateral, do lado oposto: nos bosses, o que eles largam, com a chance e para que serve; nas outras missões, quem matar para conseguir o material. É lá que se recomeça a campanha e se devolvem as janelas ao lugar.
 - **Seus objetivos.** Uma quarta janela, só do jogador, que começa minimizada. `40 Tora` conta o que você tem; `matar 5 Aranha` conta mortes; o resto é texto. O × apaga.
 
 ## Onde mexer (`scripts/weaver_missoes/`)
@@ -24,6 +24,7 @@ Mod de *Don't Starve Together*: o caminho do primeiro dia ao fim do jogo, em tr�
 | --- | --- |
 | `campanha.lua` | os passos, só dados; o formato está no topo. Passo novo entra na janela, na tela cheia e na detecção sem mais nada |
 | `personagens.lua` | os passos de cada personagem, e em que fase entram |
+| `drops.lua` | o que cada criatura larga, para que serve e quem larga cada material. As quantidades vêm das tabelas do jogo |
 | `jornada.lua` | andamento por personagem, as rotas, o que está trancado e a fase de cada caminho |
 | `vigia.lua` | o que se marca sozinho |
 | `missoes.lua`, `fontes.lua` | objetivos do jogador, contas e leitura do texto |
@@ -69,4 +70,4 @@ O serviço `missoes` está em `docs/ECOSYSTEM.md` do Workshop Weaver.
 
 ## Testar
 
-Na pasta do [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver): `python tests/game/run.py --mod weaver_missoes`. Roda o mod inteiro contra os scripts do jogo, nos 11 idiomas. Depois de mudar um passo, gere a lista de novo: `python guias/gerar_rotas.py`.
+Na pasta do [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver): `python tests/game/run.py --mod weaver_missoes`. Roda o mod inteiro contra os scripts do jogo, nos 11 idiomas. Com `--render <pasta>` ele também confere as figuras e salva imagens das telas. Depois de mudar um passo ou um drop, gere as listas de novo: `python guias/gerar_rotas.py`.
