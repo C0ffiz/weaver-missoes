@@ -2,7 +2,7 @@
 
 Mod de *Don't Starve Together*: o caminho do primeiro dia ao fim do jogo, em três janelas na tela. Roda só no computador do jogador: entra em qualquer servidor. Fala os 11 idiomas do jogo.
 
-**Instalar:** baixe esta pasta para `Don't Starve Together/mods/weaver_missoes` e ligue em *Mods > Mods do cliente*. Faz parte do ecossistema do Workshop Weaver, mas funciona sozinho.
+**Instalar:** assine na [Oficina Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865114336). Ou baixe esta pasta para `Don't Starve Together/mods/weaver_missoes` e ligue em *Mods > Mods do cliente*. Faz parte do ecossistema do Workshop Weaver, mas funciona sozinho.
 
 **Por que estas missões:** a pesquisa está em [guias/](guias/README.md), e a lista de todos os passos em [guias/ROTAS.md](guias/ROTAS.md).
 
