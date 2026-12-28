@@ -12,7 +12,7 @@ The whole path from your first day to the end of the game, in windows on your sc
 [*][b]Checks itself off[/b] when you craft, gather or build something, or when a boss dies near you.
 [*][b]Full map of the three paths.[/b] Hover a boss to see what it drops, the chance and what it is for. Hover a recipe to see which monsters drop the materials.
 [*][b]Steps for each of the 18 characters[/b], on top of the common ones. Progress is saved per character.
-[*][b]Your own goals.[/b] Type "40 log" or "kill 5 spider" and it counts for you.
+[*][b]Your own goals.[/b] Type "40 wood" or "kill 5 spiders" and it counts for you. A list suggests items, creatures and recipes while you type.
 [*]Speaks the 11 languages of the game.
 [/list]
 

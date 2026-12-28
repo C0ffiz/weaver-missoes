@@ -44,7 +44,8 @@ local json = G.require("json")
 local files = {
     decode = function(s) return json.decode(s) end,
     encode = function(t) return json.encode(t) end,
-    parse = function(text) return Fontes.parse(text) end,
+    parse = function(text) return G.require("weaver_missoes/leitura").parse(text) end,
+    counts = function(prefab, goal) return G.require("weaver_missoes/leitura").counts(prefab, goal) end,
     read = function(name, cb)
         G.TheSim:GetPersistentString(name, function(ok, text) cb(ok and text or nil) end)
     end,

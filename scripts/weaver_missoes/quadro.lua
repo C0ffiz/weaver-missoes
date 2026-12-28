@@ -7,6 +7,7 @@ local U = require("weaver_missoes/comum")
 local Fontes = require("weaver_missoes/fontes")
 local Perto = require("weaver_missoes/perto")
 local Panel = require("weaver_missoes/painel")
+local Sugestoes = require("weaver_missoes/sugestoes")
 local tr = require("weaver_missoes/idioma").tr
 
 local IDS = { "sobrevivencia", "base", "bosses", "meus" }
@@ -30,6 +31,7 @@ local Board = Class(Widget, function(self, owner, data, jornada, vigia)
     self.tip_back:Hide()
     self.tip = self:AddChild(Text(CHATFONT_OUTLINE, 18))
     self.tip:SetClickable(false)
+    self.list = self:AddChild(Sugestoes()) -- de quem está escrevendo um objetivo
 
     local function dirty() self.dirty = true end
     for _, e in ipairs({ "itemget", "itemlose", "newactiveitem", "stacksizechange", "refreshinventory", "refreshcrafting", "unlockrecipe", "equip", "unequip" }) do
@@ -310,7 +312,7 @@ function Board:OnUpdate(dt)
     -- clicou fora: volta a ficar parada
     local pressed = TheInput:IsControlPressed(CONTROL_PRIMARY) or TheInput:IsControlPressed(CONTROL_SECONDARY)
     local p = self.active
-    if pressed and not self.pressed and p ~= nil and p.dragging == nil and not p:UnderMouse()
+    if pressed and not self.pressed and p ~= nil and p.dragging == nil and not p:UnderMouse() and self.list.over == nil
         and TheFrontEnd:GetActiveScreen() == self.owner.HUD then
         self:Activate(nil)
     end

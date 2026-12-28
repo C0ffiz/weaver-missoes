@@ -617,6 +617,112 @@ T.test("objetivos escritos ficam numa janela só deles: recurso, morte e texto",
     shot("missoes-seus")
 end)
 
+T.test("sugestões: a linha acesa é o que o Enter guarda; setas e clique escolhem outra", function()
+    look("meus")
+    local list, data, N = board().list, panel.data, STRINGS.NAMES
+    local before = #data:items()
+    local function write(s)
+        if not panel:IsOpen() then title().ondown() title().onclick() step() end
+        wake()
+        if panel.entry == nil then row("Escrever um objetivo").hit.onclick() step() end
+        panel.entry:SetString(s)
+    end
+    local function last() return data:items()[#data:items()] end
+    write("")
+    T.ok(not list.shown, "nada escrito, nada a sugerir")
+    -- entendeu: a primeira já vem acesa, e o texto fica como o jogador escreveu
+    write("7 " .. N.TWIGS:lower())
+    T.ok(list.shown and list.at == 1 and shows("7 × " .. N.TWIGS, list) and shows("juntar", list) and shows("Só um lembrete", list))
+    shot("missoes-sugestoes")
+    panel.entry:OnProcess()
+    step()
+    T.ok(last().c == "twigs" and last().n == 7 and last().t == "7 " .. N.TWIGS:lower())
+    T.ok(panel.entry.editing and not list.shown, "pronto para o próximo")
+    -- pela metade: acesa é o lembrete; seta para baixo dá a volta e chega na primeira
+    write("9 " .. N.TWIGS:sub(1, 3))
+    T.ok(list.shown and list.at == #list.backs, "sem certeza, o Enter só guarda o texto")
+    TheFrontEnd:OnRawKey(KEY_DOWN, true)
+    TheFrontEnd:OnRawKey(KEY_DOWN, false)
+    T.eq(list.at, 1)
+    local first = list.options[1]
+    panel.entry:OnProcess()
+    step()
+    T.ok(last().n == 9 and (last().c or last().k) == first.prefab and last().t:find(first.name, 1, true), "fica com o nome do jogo: " .. tostring(last().t) .. " | " .. first.kind .. " " .. first.name)
+    -- entendeu, mas o jogador só quer um lembrete
+    write("3 " .. N.ROPE)
+    TheFrontEnd:OnRawKey(KEY_UP, true)
+    panel.entry:OnProcess()
+    step()
+    T.ok(last().t == "3 " .. N.ROPE and last().c == nil and last().n == nil)
+    -- clique: o mouse solta fora da caixa, e o jogo fecha a caixa antes de avisar a lista
+    write("4 " .. N.SPIDER)
+    T.eq(list.options[1].kind, "kill", "aranha não entra em receita: é para matar")
+    local at
+    for i, o in ipairs(list.options) do at = at or o.kind == "item" and i or nil end
+    if at ~= nil then
+        local b = nil
+        local n = 0
+        for _, w in pairs(list.children) do if w.onclick ~= nil then n = n + 1 if math.abs(w:GetPosition().y - list.backs[at]:GetPosition().y) < 1 then b = w end end end
+        T.eq(n, #list.backs)
+        b.ongainfocusfn()
+        T.eq(list.over, at)
+        TheFrontEnd:SetForceProcessTextInput(false, panel.entry)
+        step()
+        T.ok(last().c == "spider" and last().n == 4 and last().k == nil)
+        T.eq(panel.entry, nil, "clicar fecha a caixa")
+    end
+    -- construção vira a receita, que mostra os materiais
+    write(N.ICEBOX)
+    T.ok(list.options[1].kind == "craft" and list.options[1].prefab == "icebox" and shows("fabricar", list))
+    TheFrontEnd:OnRawKey(KEY_TAB, true)
+    panel.entry:OnProcess()
+    step()
+    T.eq(last().r, "icebox")
+    panel.entry:OnControl(CONTROL_CANCEL, false)
+    step()
+    T.ok(panel.entry == nil and not list.shown, "Esc fecha as duas")
+    -- abrir para editar e sair sem mexer não zera a conta
+    data:add("matar 5 " .. N.HOUND)
+    local hunt = last()
+    data:count_kill(hunt)
+    panel:Write(hunt)
+    step()
+    T.ok(not list.shown)
+    panel.entry:OnProcess()
+    step()
+    T.eq(hunt.got, 1)
+    -- trocar o texto lê de novo
+    panel:Write(hunt)
+    step()
+    panel.entry:SetString("6 " .. N.LOG)
+    panel.entry:OnProcess()
+    step()
+    T.ok(hunt.c == "log" and hunt.k == nil and hunt.n == 6 and hunt.got == nil)
+    while #data:items() > before do data:remove(last()) end
+    panel:Refresh()
+    step()
+end)
+
+T.test("mortes: as variantes contam para a comum, e a comum não conta para a variante", function()
+    local L = require("weaver_missoes/leitura")
+    T.ok(L.counts("hound", "hound") and L.counts("firehound", "hound") and L.counts("spider_warrior", "spider"))
+    T.ok(not L.counts("spider", "spider_warrior") and not L.counts("spiderqueen", "spider") and not L.counts("warg", "hound"))
+    T.ok(L.counts("koalefant_winter", "koalefant_summer") and L.counts("moose", "moose"))
+    local data = require("screens/redux/scrapbookdata")
+    for base, list in pairs(L.KIN) do
+        T.ok(data[base] ~= nil, base)
+        for v in list:gmatch("[^ ]+") do T.ok(data[v] ~= nil, "não existe: " .. v) end
+    end
+    local codes = {}
+    for code, list in pairs(require("weaver_missoes/apelidos")) do
+        codes[#codes + 1] = code
+        for prefab in pairs(list) do
+            T.ok(STRINGS.NAMES[prefab:upper()] ~= nil or data[prefab] ~= nil, "apelido de quem não existe: " .. prefab)
+        end
+    end
+    T.eq(#codes, 11)
+end)
+
 T.test("editar troca o texto; clicar fora não perde o que foi escrito; botão direito leva ao topo", function()
     row("Achar o pântano").hit.onclick()
     step()
@@ -977,7 +1083,7 @@ T.test("de fora do jogo: escreve pelo arquivo de entrada, uma vez só, sem apaga
 end)
 
 T.test("texto com quantidade vira conta, no idioma do jogo", function()
-    local F = require("weaver_missoes/fontes")
+    local F = require("weaver_missoes/leitura")
     local name = STRINGS.NAMES.LOG
     local function is(text, prefab, n)
         local p, q = F.parse(text)

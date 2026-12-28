@@ -19,7 +19,8 @@ local MAX_TEXT, MAX_ITEMS, MAX_SEEN = 200, 100, 60
 
 -- io = { read = function(nome, cb(texto ou nil)), write = function(nome, texto),
 --        decode = function(texto), encode = function(tabela),
---        parse = function(texto) -> nome, quantidade, "item" ou "kill" }
+--        parse = function(texto) -> nome, quantidade, "item" ou "kill",
+--        counts = function(morto, pedido) -> true se a morte de um conta para o outro }
 function M.new(io)
     return setmetatable({
         io = io, ready = false, listeners = {},
@@ -164,7 +165,8 @@ function M:read_text(item, text)
     item.c, item.k, item.n, item.got = kind ~= "kill" and name or nil, kind == "kill" and name or nil, n, nil
 end
 
--- spec = { text }, { recipe }, { item, n, text } ou { kill, n, text }, mais by. nil se já existe ou não cabe.
+-- spec = { text }, { recipe }, { item, n, text } ou { kill, n, text }, mais by. Com plain, o texto não
+-- é lido: fica só um lembrete. nil se já existe ou não cabe.
 function M:insert(spec)
     local item = { by = spec.by }
     if type(spec.recipe) == "string" then
@@ -175,7 +177,7 @@ function M:insert(spec)
             item.c, item.n = spec.item, math.max(1, math.floor(tonumber(spec.n)))
         elseif type(spec.kill) == "string" then
             item.k, item.n = spec.kill, math.max(1, math.floor(tonumber(spec.n) or 1))
-        elseif item.t ~= "" then
+        elseif item.t ~= "" and not spec.plain then
             self:read_text(item, item.t)
         end
         if item.t == "" and item.c == nil and item.k == nil then
@@ -197,8 +199,8 @@ function M:insert(spec)
     return item
 end
 
-function M:add(text)
-    local item = self:insert({ text = text })
+function M:add(text, pick)
+    local item = self:insert(pick or { text = text })
     self:save()
     return item
 end
@@ -231,11 +233,16 @@ function M:toggle_recipe(name)
     return it == nil
 end
 
-function M:edit(item, text)
+-- pick: o que o jogador escolheu na lista de sugestões, no formato de insert
+function M:edit(item, text, pick)
     text = clean(text)
-    if text ~= "" and item.t ~= nil and text ~= item.t then
+    if text ~= "" and item.t ~= nil and (text ~= item.t or pick ~= nil) then
         item.t = text
-        self:read_text(item, text)
+        if pick ~= nil then
+            item.c, item.k, item.n, item.got = pick.item, pick.kill, pick.n, nil
+        else
+            self:read_text(item, text)
+        end
         self:save()
     end
 end
@@ -274,7 +281,7 @@ end
 function M:kill_goals(prefab)
     local out = {}
     for _, it in ipairs(self.v.mine) do
-        if it.k == prefab and not it.d then
+        if it.k ~= nil and not it.d and self.io.counts(prefab, it.k) then
             out[#out + 1] = it
         end
     end

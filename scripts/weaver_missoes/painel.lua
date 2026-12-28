@@ -248,6 +248,9 @@ function Panel:Build()
     self.tabs = {}
     self.entry, self.number, self.bola, self.foot, self.strip = nil, nil, nil, nil, nil
     self.board:Say()
+    if self.id == "meus" then
+        self.board.list:Clear()
+    end
     if self:IsOpen() then
         self:BuildOpen()
     else
@@ -891,8 +894,42 @@ function Panel:BuildEntry(top)
     e:SetFocusedImage(bg, "images/global_redux.xml", "textbox3_gold_normal.tex", "textbox3_gold_hover.tex", "textbox3_gold_focus.tex")
     e:SetTextPrompt(tr("Escreva e aperte Enter"), UICOLOURS.GREY)
     e.OnTextEntered = function(str) self:Written(str, true) end
-    e.OnStopForceEdit = function() self:Written(e:GetString(), false) end -- clicou fora
-    self.entry = e
+    e.OnStopForceEdit = function() self:Written(e:GetString(), false) end -- clicou fora, talvez na lista
+    e.onchange = function() self:Suggest() end
+    -- as setas e o Tab são da lista enquanto ela está aberta
+    local raw = e.OnRawKey
+    e.OnRawKey = function(_, key, down)
+        if e.editing and self.board.list.shown and (key == KEY_UP or key == KEY_DOWN or key == KEY_TAB) then
+            if down then
+                self.board.list:Move(key == KEY_UP and -1 or 1)
+            end
+            return true
+        end
+        return raw(e, key, down)
+    end
+    self.entry, self.entry_top = e, top
+    self.suggested = self.data.clean(start) -- abrir um objetivo para editar não sugere nada
+end
+
+-- o que o texto pode ser, embaixo dele; sem nada parecido, a dica de como escrever
+function Panel:Suggest()
+    local e, at = self.entry, self:GetPosition()
+    local str = self.data.clean(e:GetString())
+    if str == self.suggested then
+        return -- o jogo avisa também ao fechar a caixa, e refazer perderia a escolha das setas
+    end
+    self.suggested = str
+    local y = at.y - self.entry_top
+    if self.board.list:Fill(str, at.x + PAD / 2, y - 34, self.w - PAD, (self.room or 0) - self.entry_top - 40, y + 2, self.theme) then
+        self.board:Say()
+    else
+        self:HowTo()
+    end
+end
+
+function Panel:HowTo()
+    self.board:Say(tr("Enter guarda, Esc sai. “{1}” conta o que você junta; “matar 5 {2}” conta as mortes.",
+        "40 " .. U.item_name("log"), U.item_name("spider")), self)
 end
 
 -- again: depois de um objetivo novo com Enter, continua pronto para o próximo
@@ -903,13 +940,20 @@ function Panel:Written(str, again)
     end
     self.writing = nil
     str = self.data.clean(str)
-    if type(what) == "table" then
-        self.data:edit(what, str)
-    elseif str ~= "" then
-        self.data:add(str)
-        if again then
-            self.writing = "goal"
-        end
+    local spec, picked = self.board.list:Choice(str, not again)
+    self.board.list:Clear()
+    if str == "" then
+        again = false
+    elseif type(what) ~= "table" then
+        self.data:add(str, spec)
+    elseif spec.recipe ~= nil then
+        self.data:remove(what)
+        self.data:add(str, spec)
+    elseif picked or str ~= what.t then
+        self.data:edit(what, spec.text, spec)
+    end
+    if again and type(what) ~= "table" then
+        self.writing = "goal"
     end
     self:Refresh()
 end
@@ -1014,8 +1058,7 @@ function Panel:Update(dt)
         self:Build()
         if self.writing ~= nil then
             self.entry:SetEditing(true)
-            self.board:Say(tr("Enter guarda, Esc sai. “{1}” conta o que você junta; “matar 5 {2}” conta as mortes.",
-                "40 " .. U.item_name("log"), U.item_name("spider")), self)
+            self:HowTo()
         end
     end
 

@@ -99,7 +99,7 @@ T.test("os exemplos da dica são entendidos pelo próprio mod", function()
     H.enter("wolfgang")
     board = H.board
     H.mouse.x, H.mouse.y = 760, 660
-    local F, L = require("weaver_missoes/fontes"), require("weaver_missoes/idioma")
+    local F, L = require("weaver_missoes/leitura"), require("weaver_missoes/idioma")
     local p, n, kind = F.parse("40 " .. STRINGS.NAMES.LOG)
     T.eq(tostring(p) .. tostring(n) .. tostring(kind), "log40item")
     -- "matar 5 aranhas", como a dica deste idioma ensina
@@ -109,6 +109,38 @@ T.test("os exemplos da dica são entendidos pelo próprio mod", function()
     T.ok(hint:find(verb .. " 5 " .. STRINGS.NAMES.SPIDER, 1, true), hint)
     p, n, kind = F.parse(verb .. " 5 " .. STRINGS.NAMES.SPIDER)
     T.eq(tostring(p) .. tostring(n) .. tostring(kind), "spider5kill", "[" .. verb .. "]")
+end)
+
+T.test("frases de jogador neste idioma: plural, caso, artigo e apelido", function()
+    local F, L = require("weaver_missoes/leitura"), require("weaver_missoes/idioma")
+    -- sem --render os nomes do jogo ficam em inglês, e só as frases em inglês valem
+    local code = HOST.shots and L.code or "en"
+    local all = assert(loadstring(HOST.read("../mods/" .. MOD .. "/tests/frases.lua"), "@frases.lua"))()
+    for s, want in pairs(all[code]) do
+        local p, n, kind = F.parse(s)
+        T.eq(p ~= nil and kind .. " " .. p .. " " .. n or "-", want, s)
+    end
+    -- o que a lista grava quando o jogador escolhe tem de ser entendido de novo se ele editar
+    for _, prefab in ipairs({ "spider", "deerclops", "pigman", "hound", "moose", "beequeen", "spider_warrior" }) do
+        local name
+        for _, o in ipairs(F.options(prefab:gsub("_", " "), 9)) do
+            if o.kind == "kill" and o.prefab == prefab then name = o.name end
+        end
+        local p, n, kind = F.parse(L.tr("matar {1} {2}", 5, name))
+        T.eq(tostring(p) .. tostring(n) .. tostring(kind), prefab .. "5kill", tostring(name))
+    end
+end)
+
+T.test("a lista de sugestões cabe na janela", function()
+    local list, panel = board.list, board.panels.meus
+    for _, w in ipairs({ 220, 306, 600 }) do
+        for _, s in ipairs({ "5 " .. STRINGS.NAMES.SPIDER, "3 " .. STRINGS.NAMES.THULECITE, STRINGS.NAMES.PURPLEGEM:sub(1, 6) }) do
+            if list:Fill(s, 0, 0, w, 600, 0, panel.theme) then
+                for _, t in ipairs(H.texts(list)) do T.ok(not t:find("...", 1, true) or w == 220, w .. " cortado: " .. t) end
+            end
+        end
+    end
+    list:Clear()
 end)
 
 T.test("nada passa da borda, em janelas estreitas e largas, com conteúdo pequeno e grande", function()

@@ -12,7 +12,7 @@ O caminho inteiro, do primeiro dia ao fim do jogo, em janelas na sua tela.
 [*][b]Marca sozinho[/b] quando você fabrica, junta ou constrói algo, ou quando um boss morre perto de você.
 [*][b]Tela cheia com os três caminhos.[/b] Passe o mouse num boss para ver o que ele larga, a chance e para que serve. Numa receita, veja quais monstros largam os materiais.
 [*][b]Passos de cada um dos 18 personagens[/b], além dos comuns. O andamento é de cada personagem.
-[*][b]Os seus objetivos.[/b] Escreva "40 tora" ou "matar 5 aranha" e ele conta para você.
+[*][b]Os seus objetivos.[/b] Escreva "40 madeiras" ou "matar 5 aranhas" e ele conta para você. Uma lista sugere itens, criaturas e receitas enquanto você digita.
 [*]Fala os 11 idiomas do jogo.
 [/list]
 
