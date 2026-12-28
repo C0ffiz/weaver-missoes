@@ -1,7 +1,56 @@
 Weaver Quêtes
 
-Tout le chemin, du premier jour à la fin du jeu, dans des fenêtres à l'écran.
+[b]Tout le chemin, du premier jour à la fin du jeu, dans des fenêtres à l'écran.[/b] Il vous dit quoi faire maintenant, pourquoi c'est utile et ce qu'il vous manque, et se coche tout seul pendant que vous jouez.
 
-Terminez les premiers jours et trois chemins s'ouvrent côte à côte : Survie, Base et Boss. Chaque étape montre ce que vous avez, ce qui manque et ce qui traîne autour, et se coche seule quand vous fabriquez, récoltez, construisez ou battez un boss. Écrivez vos objectifs et ouvrez l'écran des trois chemins. Chaque personnage a sa progression.
+Client uniquement : il tourne sur votre ordinateur et fonctionne sur tout serveur qui accepte les mods client. Personne d'autre n'en a besoin.
 
-[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]
+[h1]Comment l'utiliser[/h1]
+[b]1. Terminez les Premiers jours.[/b] Huit étapes simples, de la hache au foyer. Ensuite, trois chemins s'ouvrent côte à côte : [b]Survie[/b], [b]Base[/b] et [b]Boss[/b]. Suivez-les tous, ou seulement celui qui vous plaît. Vous rejoignez un monde déjà avancé ? Ouvrez le plein écran et cliquez sur « Tout cocher ».
+
+[b]2. Cliquez une fois sur une fenêtre pour la réveiller.[/b] Au repos, elle ignore la souris et ne gêne jamais un combat. Cliquez ailleurs et elle se rendort.
+
+[b]3. Dans les fenêtres[/b]
+[list]
+[*][b]Cliquez sur la case[/b] pour cocher une quête. Un autre clic annule.
+[*][b]Cliquez sur la quête elle-même[/b] pour ouvrir cet objet dans le menu de fabrication du jeu. S'il n'y a rien à fabriquer, elle s'ouvre en plein écran.
+[*][b]2/6[/b], c'est ce que vous portez et ce qu'il vous faut. Un [b]+4[/b] orange se trouve autour de vous, prêt à être ramassé.
+[*]Les flèches du haut montrent les autres phases. Le bouton coloré du bas ouvre le [b]plein écran[/b].
+[/list]
+
+[b]4. En plein écran[/b]
+[list]
+[*][b]Cliquez sur une image[/b] pour marquer la quête comme faite, ou pour la décocher.
+[*][b]Survolez une image[/b] pour lire pourquoi et comment. Les boss montrent ce qu'ils laissent, la chance et à quoi cela sert. Les recettes montrent quels monstres laissent les matériaux.
+[*][b]Cliquez sur le titre d'une phase[/b] pour l'afficher dans la fenêtre. « Tout cocher » coche toute la phase d'un coup.
+[/list]
+
+La plupart du temps, aucun clic n'est nécessaire : une quête se coche seule quand vous fabriquez, récoltez ou construisez ce qu'elle demande, ou quand le boss meurt près de vous.
+
+[h1]Vos propres objectifs[/h1]
+La quatrième fenêtre est à vous. Cliquez sur [b]+ Écrire un objectif[/b] et tapez :
+[list]
+[*][b]40 bois[/b] : compte ce que vous portez
+[*][b]tuer 5 araignées[/b] : compte celles qui meurent près de vous
+[*][b]autre chose[/b] : devient un pense-bête
+[/list]
+Une liste propose des objets, des créatures et des recettes pendant la saisie. Dans le menu de fabrication, la petite liste à côté d'une recette l'ajoute à vos objectifs.
+
+[h1]Ce qu'il contient[/h1]
+[list]
+[*]Plus de 100 quêtes, de la hache aux deux fins du jeu : l'Abomination d'ombre, sur la route des ombres, et le Descendant céleste, sur la route lunaire.
+[*]Des quêtes propres à chacun des 18 personnages. La progression appartient au personnage et vous suit dans n'importe quel monde.
+[*]Les 11 langues du jeu.
+[/list]
+
+[h1]À votre goût[/h1]
+[b]N[/b] cache et rétablit toutes les fenêtres ; la touche se change dans les options du mod. Déplacez une fenêtre par son titre, redimensionnez-la par le coin et réduisez-la avec la flèche en haut à droite. Quand elle est réveillée, les boutons du haut changent le zoom et l'opacité.
+
+[h1]Bon à savoir[/h1]
+[list]
+[*]Le jeu ne dit pas aux mods client ce qui se passe loin de vous. Si un autre joueur bat un boss au loin, cochez la quête vous-même.
+[*]Les jours et les saisons sont des estimations pour un monde aux réglages par défaut.
+[*]Il n'existe pas d'ordre officiel des boss. La route vient de guides récents, vérifiés dans les fichiers du jeu.
+[/list]
+
+[url=https://github.com/C0ffiz/weaver-missoes]Code source, guides et liste complète des quêtes et des butins sur GitHub[/url]
+Une erreur, ou un mot qu'il ne comprend pas ? Laissez un commentaire.

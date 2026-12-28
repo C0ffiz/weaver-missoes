@@ -1,7 +1,56 @@
 Weaver Misje
 
-Cała droga od pierwszego dnia do końca gry w oknach na ekranie.
+[b]Cała droga od pierwszego dnia do końca gry, w oknach na ekranie.[/b] Podpowiada, co zrobić teraz, po co i czego jeszcze brakuje, i sam się odhacza, gdy grasz.
 
-Ukończ pierwsze dni, a otworzą się obok siebie trzy drogi: Przetrwanie, Baza i Bossowie. Każdy krok pokazuje, co masz, czego brakuje i co leży w pobliżu, i sam się odhacza, gdy coś zrobisz, zbierzesz, zbudujesz lub pokonasz bossa. Zapisuj własne cele i otwórz ekran z trzema drogami. Każda postać ma własne postępy.
+Tylko na twoim komputerze: działa na każdym serwerze, który pozwala na mody klienta. Nikt inny go nie potrzebuje.
 
-[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]
+[h1]Jak używać[/h1]
+[b]1. Ukończ Pierwsze dni.[/b] Osiem prostych kroków, od siekiery do paleniska. Potem otwierają się obok siebie trzy drogi: [b]Przetrwanie[/b], [b]Baza[/b] i [b]Bossowie[/b]. Idź wszystkimi albo tylko tą, którą lubisz. Świat jest już daleko zaawansowany? Otwórz pełny ekran i kliknij „Zaznacz wszystko”.
+
+[b]2. Kliknij okno raz, żeby je obudzić.[/b] W spoczynku ignoruje mysz i nie przeszkadza w walce. Kliknij obok, a znów zaśnie.
+
+[b]3. W oknach[/b]
+[list]
+[*][b]Kliknij kwadracik[/b], żeby odhaczyć misję. Kolejne kliknięcie to cofa.
+[*][b]Kliknij samą misję[/b], żeby otworzyć ten przedmiot w menu wytwarzania gry. Jeśli nie ma czego wytwarzać, otworzy się na pełnym ekranie.
+[*][b]2/6[/b] to ile niesiesz i ile potrzebujesz. Pomarańczowe [b]+4[/b] leży wokół ciebie, gotowe do zebrania.
+[*]Strzałki u góry pokazują inne fazy. Kolorowy przycisk na dole otwiera [b]pełny ekran[/b].
+[/list]
+
+[b]4. Na pełnym ekranie[/b]
+[list]
+[*][b]Kliknij obrazek[/b], żeby oznaczyć misję jako zrobioną albo usunąć oznaczenie.
+[*][b]Najedź myszą na obrazek[/b], żeby przeczytać po co i jak. Bossowie pokazują, co upuszczają, z jaką szansą i do czego to służy. Przepisy pokazują, z których potworów wypadają materiały.
+[*][b]Kliknij tytuł fazy[/b], żeby pokazać ją w oknie. „Zaznacz wszystko” zalicza całą fazę naraz.
+[/list]
+
+Zwykle nie trzeba nic klikać: misja odhacza się sama, gdy wytworzysz, zbierzesz lub zbudujesz to, o co prosi, albo gdy boss zginie blisko ciebie.
+
+[h1]Twoje własne cele[/h1]
+Czwarte okno jest twoje. Kliknij [b]+ Zapisz cel[/b] i napisz:
+[list]
+[*][b]40 drewna[/b]: liczy to, co niesiesz
+[*][b]zabij 5 pająków[/b]: liczy te, które giną blisko ciebie
+[*][b]cokolwiek innego[/b]: zostaje przypomnieniem
+[/list]
+Podczas pisania lista podpowiada przedmioty, stworzenia i przepisy. W menu wytwarzania mała lista obok przepisu dodaje go do twoich celów.
+
+[h1]Co jest w środku[/h1]
+[list]
+[*]Ponad 100 misji, od siekiery po dwa zakończenia gry: Cienisty stwór na szlaku cieni i Niebiańskie dziecię na szlaku księżyca.
+[*]Osobne misje dla każdej z 18 postaci. Postęp należy do postaci i idzie z tobą do każdego świata.
+[*]11 języków gry.
+[/list]
+
+[h1]Po swojemu[/h1]
+[b]N[/b] chowa i przywraca wszystkie okna; klawisz zmienisz w opcjach moda. Przeciągaj okno za tytuł, zmieniaj rozmiar za róg i minimalizuj strzałką w prawym górnym rogu. Gdy okno jest obudzone, przyciski u góry zmieniają powiększenie i krycie.
+
+[h1]Warto wiedzieć[/h1]
+[list]
+[*]Gra nie mówi modom klienta, co dzieje się daleko od ciebie. Jeśli inny gracz pokona bossa gdzieś dalej, odhacz misję samodzielnie.
+[*]Dni i pory roku to szacunki dla świata z domyślnymi ustawieniami.
+[*]Nie ma oficjalnej kolejności bossów. Trasa pochodzi z aktualnych poradników, sprawdzonych w plikach gry.
+[/list]
+
+[url=https://github.com/C0ffiz/weaver-missoes]Kod źródłowy, poradniki i pełna lista misji oraz łupów na GitHubie[/url]
+Coś się nie zgadza albo jakiegoś słowa nie rozumie? Zostaw komentarz.

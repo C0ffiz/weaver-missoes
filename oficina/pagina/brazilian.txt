@@ -1,27 +1,56 @@
 Weaver Missões
 
-O caminho inteiro, do primeiro dia ao fim do jogo, em janelas na sua tela.
+[b]O caminho inteiro, do primeiro dia ao fim do jogo, em janelas na sua tela.[/b] Ele diz o que fazer agora, por que vale a pena e o que ainda falta, e se marca sozinho enquanto você joga.
 
-[b]Só no seu computador.[/b] Funciona em qualquer servidor que aceite mods de cliente, e ninguém mais precisa ter.
+Só no seu computador: funciona em qualquer servidor que aceite mods de cliente, e ninguém mais precisa ter.
 
-[h1]O que ele faz[/h1]
+[h1]Como usar[/h1]
+[b]1. Termine os Primeiros dias.[/b] São oito passos simples, do machado à fogueira. Depois abrem três caminhos lado a lado: [b]Sobrevivência[/b], [b]Base[/b] e [b]Bosses[/b]. Siga todos ou só o que você gosta. Entrou num mundo já adiantado? Abra a tela cheia e clique em "Marcar tudo".
+
+[b]2. Clique uma vez na janela para acordá-la.[/b] Parada, ela ignora o mouse e não atrapalha a luta. Clique fora e ela volta a ficar parada.
+
+[b]3. Nas janelas[/b]
 [list]
-[*][b]Três caminhos, lado a lado.[/b] Todo mundo começa pelos primeiros dias. Depois abrem Sobrevivência, Base e Bosses, e você segue os que quiser.
-[*][b]Bosses por rota.[/b] As estações, a rota das sombras até a Abominação Umbral e a rota lunar até o Herdeiro Celestial.
-[*][b]Todo passo tem um porquê.[/b] Ele diz por que e como fazer, o que você tem, o que falta e quanto disso está por perto.
-[*][b]Marca sozinho[/b] quando você fabrica, junta ou constrói algo, ou quando um boss morre perto de você.
-[*][b]Tela cheia com os três caminhos.[/b] Passe o mouse num boss para ver o que ele larga, a chance e para que serve. Numa receita, veja quais monstros largam os materiais.
-[*][b]Passos de cada um dos 18 personagens[/b], além dos comuns. O andamento é de cada personagem.
-[*][b]Os seus objetivos.[/b] Escreva "40 madeiras" ou "matar 5 aranhas" e ele conta para você. Uma lista sugere itens, criaturas e receitas enquanto você digita.
-[*]Fala os 11 idiomas do jogo.
+[*][b]Clique na caixinha[/b] para marcar a missão como feita. Clique de novo para desfazer.
+[*][b]Clique na própria missão[/b] para abrir aquele item no menu de fabricação do jogo. Se não há o que fabricar, ela abre na tela cheia.
+[*][b]2/6[/b] é o que você carrega e o que precisa. Um [b]+4[/b] laranja está em volta de você, pronto para pegar.
+[*]As setas no alto mostram as outras fases. O botão colorido embaixo abre a [b]tela cheia[/b].
 [/list]
+
+[b]4. Na tela cheia[/b]
+[list]
+[*][b]Clique numa imagem[/b] para marcar aquela missão como feita, ou para desmarcar.
+[*][b]Passe o mouse numa imagem[/b] para ler por que e como fazer. Os bosses mostram o que largam, a chance e para que serve. As receitas mostram quais monstros largam os materiais.
+[*][b]Clique no título de uma fase[/b] para mostrá-la na janela. "Marcar tudo" marca a fase inteira de uma vez.
+[/list]
+
+Quase sempre você nem precisa clicar: a missão se marca sozinha quando você fabrica, junta ou constrói o que ela pede, ou quando o boss morre perto de você.
+
+[h1]Os seus objetivos[/h1]
+A quarta janela é sua. Clique em [b]+ Escrever um objetivo[/b] e digite:
+[list]
+[*][b]40 madeiras[/b]: conta o que você carrega
+[*][b]matar 5 aranhas[/b]: conta as que morrem perto de você
+[*][b]qualquer outra coisa[/b]: vira um lembrete
+[/list]
+Uma lista sugere itens, criaturas e receitas enquanto você digita. No menu de fabricação, a listinha ao lado da receita a coloca nos seus objetivos.
+
+[h1]O que vem nele[/h1]
+[list]
+[*]Mais de 100 missões, do machado aos dois finais do jogo: a Abominação Umbral, na rota das sombras, e o Herdeiro Celestial, na rota lunar.
+[*]Missões próprias para cada um dos 18 personagens. O andamento é do personagem e vai com você para qualquer mundo.
+[*]Os 11 idiomas do jogo.
+[/list]
+
+[h1]Deixe do seu jeito[/h1]
+[b]N[/b] esconde e devolve todas as janelas; dá para trocar a tecla nas opções do mod. Arraste a janela pelo título, mude o tamanho pelo canto e minimize na seta do alto, à direita. Com ela acordada, os botões do alto mudam o zoom e a opacidade.
 
 [h1]Bom saber[/h1]
 [list]
-[*][b]N[/b] minimiza e devolve as janelas. Dá para trocar a tecla nas opções do mod, arrastar as janelas e mudar tamanho, zoom e opacidade.
-[*]O jogo não conta aos mods de cliente o que acontece longe de você. Se outro jogador vencer um boss longe, clique no quadrado para marcar.
+[*]O jogo não conta aos mods de cliente o que acontece longe de você. Se outro jogador vencer um boss longe, marque a missão você mesmo.
 [*]Dias e estações são estimativas para um mundo com as opções padrão.
 [*]Não existe uma ordem oficial dos bosses. A rota vem de guias atuais, conferida nos arquivos do jogo.
 [/list]
 
-Código, guias e a lista completa de passos e drops: [url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]. Achou algo errado? Deixe um comentário.
+[url=https://github.com/C0ffiz/weaver-missoes]Código, guias e a lista completa de missões e drops no GitHub[/url]
+Achou algo errado, ou uma palavra que ele não entende? Deixe um comentário.

@@ -1,27 +1,56 @@
 Weaver Quests
 
-The whole path from your first day to the end of the game, in windows on your screen.
+[b]The whole path from your first day to the end of the game, in windows on your screen.[/b] It tells you what to do next, why it matters and what you still need, and checks itself off while you play.
 
-[b]Client only.[/b] It runs on your computer: you can use it on any server that allows client mods, and nobody else needs it.
+Client only: it runs on your computer and works on any server that allows client mods. Nobody else needs it.
 
-[h1]What it does[/h1]
+[h1]How to use[/h1]
+[b]1. Finish the First days.[/b] Eight simple steps, from the axe to the fire pit. Then three paths open side by side: [b]Survival[/b], [b]Base[/b] and [b]Bosses[/b]. Follow them all, or only the one you like. Joining a world that is already far along? Open the full map and click "Mark all".
+
+[b]2. Click a window once to wake it up.[/b] An idle window ignores the mouse, so it never gets in the way of a fight. Click outside and it goes idle again.
+
+[b]3. In the windows[/b]
 [list]
-[*][b]Three paths, side by side.[/b] Everyone starts with the first days. Then Survival, Base and Bosses open, and you follow the ones you like.
-[*][b]Bosses by route.[/b] The seasons, the shadow route up to the Umbral Abomination and the lunar route up to the Celestial Scion.
-[*][b]Every step has a reason.[/b] It tells you why and how, what you have, what is missing and how much of it is lying nearby.
-[*][b]Checks itself off[/b] when you craft, gather or build something, or when a boss dies near you.
-[*][b]Full map of the three paths.[/b] Hover a boss to see what it drops, the chance and what it is for. Hover a recipe to see which monsters drop the materials.
-[*][b]Steps for each of the 18 characters[/b], on top of the common ones. Progress is saved per character.
-[*][b]Your own goals.[/b] Type "40 wood" or "kill 5 spiders" and it counts for you. A list suggests items, creatures and recipes while you type.
-[*]Speaks the 11 languages of the game.
+[*][b]Click the box[/b] to check a quest off. Click it again to undo.
+[*][b]Click the quest itself[/b] to open that item in the game's crafting menu. If there is nothing to craft, it opens the quest in the full map.
+[*][b]2/6[/b] is what you carry and what you need. An orange [b]+4[/b] is lying around you, ready to pick up.
+[*]The arrows at the top show the other phases. The colored button at the bottom opens the [b]full map[/b].
 [/list]
+
+[b]4. In the full map[/b]
+[list]
+[*][b]Click a picture[/b] to mark that quest as done, or to unmark it.
+[*][b]Hover a picture[/b] to read why and how. Bosses show what they drop, the chance and what it is for. Recipes show which monsters drop the materials.
+[*][b]Click the title of a phase[/b] to show it in the window. "Mark all" checks the whole phase at once.
+[/list]
+
+Most of the time you don't have to click anything: a quest checks itself off when you craft, gather or build what it asks for, or when the boss dies near you.
+
+[h1]Your own goals[/h1]
+The fourth window is yours. Click [b]+ Write a goal[/b] and type:
+[list]
+[*][b]40 wood[/b]: counts what you carry
+[*][b]kill 5 spiders[/b]: counts the ones that die near you
+[*][b]anything else[/b]: becomes a reminder
+[/list]
+A list suggests items, creatures and recipes while you type. In the crafting menu, the small checklist next to a recipe adds it to your goals.
+
+[h1]What's inside[/h1]
+[list]
+[*]Over 100 quests, from the axe to the two endings of the game: the Umbral Abomination, on the shadow route, and the Celestial Scion, on the lunar route.
+[*]Quests of their own for each of the 18 characters. Progress belongs to the character and follows you to any world.
+[*]The 11 languages of the game.
+[/list]
+
+[h1]Make it yours[/h1]
+[b]N[/b] hides and restores all the windows; you can change the key in the mod options. Drag a window by its title, resize it by the corner and minimize it with the arrow in its top right. While it is awake, the buttons at the top change the zoom and the opacity.
 
 [h1]Good to know[/h1]
 [list]
-[*][b]N[/b] minimizes and restores the windows. You can change the key in the mod options, drag the windows and change their size, zoom and opacity.
-[*]The game does not tell client mods what happens far from you. If another player beats a boss away from you, click its square to check it off.
+[*]The game doesn't tell client mods what happens far from you. If another player beats a boss far away, check the quest off yourself.
 [*]Days and seasons are estimates for the default world settings.
-[*]There is no official order for the bosses. The route comes from current guides, checked against the game files.
+[*]There is no official boss order. The route comes from current guides, checked against the game files.
 [/list]
 
-Source code, guides and the full list of steps and drops: [url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]. Found something wrong? Leave a comment.
+[url=https://github.com/C0ffiz/weaver-missoes]Source code, guides and the full list of quests and drops on GitHub[/url]
+Found something wrong, or a word it doesn't understand in your language? Leave a comment.

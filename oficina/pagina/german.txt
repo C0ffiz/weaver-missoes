@@ -1,7 +1,56 @@
 Weaver Quests
 
-Der ganze Weg vom ersten Tag bis zum Spielende in Fenstern auf deinem Bildschirm.
+[b]Der ganze Weg vom ersten Tag bis zum Spielende, in Fenstern auf deinem Bildschirm.[/b] Er zeigt dir, was als Nächstes kommt, warum es sich lohnt und was noch fehlt, und hakt sich beim Spielen selbst ab.
 
-Schließe die ersten Tage ab, dann öffnen sich drei Wege nebeneinander: Überleben, Basis und Bosse. Jeder Schritt zeigt, was du hast, was fehlt und was in der Nähe liegt, und hakt sich ab, wenn du herstellst, sammelst, baust oder einen Boss besiegst. Schreib eigene Ziele und öffne die Ansicht mit den drei Wegen. Jede Figur hat ihren eigenen Fortschritt.
+Nur auf deinem Rechner: läuft auf jedem Server, der Client-Mods erlaubt. Niemand sonst braucht ihn.
 
-[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]
+[h1]So benutzt du ihn[/h1]
+[b]1. Schließe die Ersten Tage ab.[/b] Acht einfache Schritte, von der Axt bis zur Feuergrube. Danach öffnen sich drei Wege nebeneinander: [b]Überleben[/b], [b]Basis[/b] und [b]Bosse[/b]. Folge allen oder nur dem, der dir gefällt. Die Welt ist schon weit? Öffne die Vollansicht und klicke auf „Alle abhaken“.
+
+[b]2. Klicke einmal auf ein Fenster, um es zu wecken.[/b] Im Ruhezustand ignoriert es die Maus und stört keinen Kampf. Klicke daneben, und es ruht wieder.
+
+[b]3. In den Fenstern[/b]
+[list]
+[*][b]Klicke auf das Kästchen[/b], um eine Quest abzuhaken. Ein weiterer Klick macht es rückgängig.
+[*][b]Klicke auf die Quest selbst[/b], um den Gegenstand im Handwerksmenü des Spiels zu öffnen. Gibt es nichts herzustellen, öffnet sie sich in der Vollansicht.
+[*][b]2/6[/b] ist, was du trägst und was du brauchst. Ein orangefarbenes [b]+4[/b] liegt um dich herum bereit.
+[*]Die Pfeile oben zeigen die anderen Phasen. Der farbige Knopf unten öffnet die [b]Vollansicht[/b].
+[/list]
+
+[b]4. In der Vollansicht[/b]
+[list]
+[*][b]Klicke auf ein Bild[/b], um die Quest als erledigt zu markieren oder die Markierung zu entfernen.
+[*][b]Fahre mit der Maus über ein Bild[/b], um das Warum und Wie zu lesen. Bosse zeigen ihre Beute, die Chance und wofür sie gut ist. Rezepte zeigen, welche Monster die Materialien fallen lassen.
+[*][b]Klicke auf den Titel einer Phase[/b], um sie im Fenster zu zeigen. „Alle abhaken“ erledigt die ganze Phase auf einmal.
+[/list]
+
+Meistens musst du gar nicht klicken: Eine Quest hakt sich selbst ab, wenn du das Verlangte herstellst, sammelst oder baust, oder wenn der Boss in deiner Nähe stirbt.
+
+[h1]Deine eigenen Ziele[/h1]
+Das vierte Fenster gehört dir. Klicke auf [b]+ Ziel aufschreiben[/b] und tippe:
+[list]
+[*][b]40 Holz[/b]: zählt, was du trägst
+[*][b]5 Spinnen töten[/b]: zählt die, die in deiner Nähe sterben
+[*][b]alles andere[/b]: wird eine Notiz
+[/list]
+Beim Tippen schlägt eine Liste Gegenstände, Kreaturen und Rezepte vor. Im Handwerksmenü fügt die kleine Liste neben einem Rezept es deinen Zielen hinzu.
+
+[h1]Was drinsteckt[/h1]
+[list]
+[*]Über 100 Quests, von der Axt bis zu den beiden Enden des Spiels: der Schattenhaften Monstrosität auf der Schattenroute und dem Himmlischen Nachkommen auf der Mondroute.
+[*]Eigene Quests für jede der 18 Figuren. Der Fortschritt gehört der Figur und folgt dir in jede Welt.
+[*]Die 11 Sprachen des Spiels.
+[/list]
+
+[h1]Mach es zu deinem[/h1]
+[b]N[/b] versteckt alle Fenster und holt sie zurück; die Taste änderst du in den Mod-Optionen. Ziehe ein Fenster am Titel, ändere die Größe an der Ecke und minimiere es mit dem Pfeil oben rechts. Ist es wach, ändern die Knöpfe oben Zoom und Deckkraft.
+
+[h1]Gut zu wissen[/h1]
+[list]
+[*]Das Spiel sagt Client-Mods nicht, was weit weg von dir passiert. Besiegt ein anderer Spieler einen Boss in der Ferne, hake die Quest selbst ab.
+[*]Tage und Jahreszeiten sind Schätzungen für eine Welt mit Standardeinstellungen.
+[*]Eine offizielle Boss-Reihenfolge gibt es nicht. Die Route stammt aus aktuellen Guides, geprüft an den Spieldateien.
+[/list]
+
+[url=https://github.com/C0ffiz/weaver-missoes]Quellcode, Guides und die vollständige Liste der Quests und Beute auf GitHub[/url]
+Etwas stimmt nicht, oder ein Wort wird nicht verstanden? Schreib einen Kommentar.

@@ -1,7 +1,56 @@
 Weaver Missioni
 
-L'intero percorso, dal primo giorno alla fine del gioco, in finestre sullo schermo.
+[b]L'intero percorso, dal primo giorno alla fine del gioco, in finestre sullo schermo.[/b] Ti dice cosa fare adesso, perché conviene e cosa ti manca ancora, e si spunta da solo mentre giochi.
 
-Completa i primi giorni e si aprono tre percorsi affiancati: Sopravvivenza, Base e Boss. Ogni passo mostra cosa hai, cosa manca e cosa c'è vicino, e si spunta da solo quando crei, raccogli, costruisci o batti un boss. Scrivi i tuoi obiettivi e apri la schermata con i tre percorsi. Ogni personaggio ha i suoi progressi.
+Solo sul tuo computer: funziona su qualsiasi server che permetta le mod client, e non serve a nessun altro.
 
-[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]
+[h1]Come si usa[/h1]
+[b]1. Completa i Primi giorni.[/b] Otto passi semplici, dall'ascia al focolare. Poi si aprono tre percorsi affiancati: [b]Sopravvivenza[/b], [b]Base[/b] e [b]Boss[/b]. Seguili tutti o solo quello che ti piace. Entri in un mondo già avanzato? Apri lo schermo intero e clicca su "Spunta tutto".
+
+[b]2. Clicca una volta su una finestra per svegliarla.[/b] A riposo ignora il mouse e non intralcia mai un combattimento. Clicca fuori e torna a riposo.
+
+[b]3. Nelle finestre[/b]
+[list]
+[*][b]Clicca sulla casella[/b] per spuntare la missione. Un altro clic annulla.
+[*][b]Clicca sulla missione stessa[/b] per aprire quell'oggetto nel menu di creazione del gioco. Se non c'è nulla da creare, si apre a schermo intero.
+[*][b]2/6[/b] è quello che porti e quello che serve. Un [b]+4[/b] arancione è intorno a te, pronto da raccogliere.
+[*]Le frecce in alto mostrano le altre fasi. Il pulsante colorato in basso apre lo [b]schermo intero[/b].
+[/list]
+
+[b]4. A schermo intero[/b]
+[list]
+[*][b]Clicca su un'immagine[/b] per segnare la missione come fatta, o per toglierle la spunta.
+[*][b]Passa il mouse su un'immagine[/b] per leggere perché e come. I boss mostrano cosa lasciano, la probabilità e a cosa serve. Le ricette mostrano quali mostri lasciano i materiali.
+[*][b]Clicca sul titolo di una fase[/b] per mostrarla nella finestra. "Spunta tutto" completa l'intera fase in un colpo.
+[/list]
+
+Quasi sempre non serve cliccare: una missione si spunta da sola quando crei, raccogli o costruisci ciò che chiede, o quando il boss muore vicino a te.
+
+[h1]I tuoi obiettivi[/h1]
+La quarta finestra è tua. Clicca su [b]+ Scrivi un obiettivo[/b] e scrivi:
+[list]
+[*][b]40 legna[/b]: conta quello che porti
+[*][b]uccidi 5 ragni[/b]: conta quelli che muoiono vicino a te
+[*][b]qualsiasi altra cosa[/b]: diventa un promemoria
+[/list]
+Un elenco suggerisce oggetti, creature e ricette mentre scrivi. Nel menu di creazione, la piccola lista accanto a una ricetta la aggiunge ai tuoi obiettivi.
+
+[h1]Cosa contiene[/h1]
+[list]
+[*]Oltre 100 missioni, dall'ascia ai due finali del gioco: l'Abominio umbrale, sulla rotta delle ombre, e il Rampollo celestiale, sulla rotta lunare.
+[*]Missioni proprie per ognuno dei 18 personaggi. I progressi sono del personaggio e ti seguono in qualsiasi mondo.
+[*]Le 11 lingue del gioco.
+[/list]
+
+[h1]Come piace a te[/h1]
+[b]N[/b] nasconde e ripristina tutte le finestre; puoi cambiare il tasto nelle opzioni della mod. Trascina la finestra dal titolo, ridimensionala dall'angolo e riducila con la freccia in alto a destra. Quando è sveglia, i pulsanti in alto cambiano zoom e opacità.
+
+[h1]Buono a sapersi[/h1]
+[list]
+[*]Il gioco non dice alle mod client cosa succede lontano da te. Se un altro giocatore batte un boss lontano, spunta tu la missione.
+[*]Giorni e stagioni sono stime per un mondo con le impostazioni predefinite.
+[*]Non esiste un ordine ufficiale dei boss. La rotta viene da guide aggiornate, verificate nei file del gioco.
+[/list]
+
+[url=https://github.com/C0ffiz/weaver-missoes]Codice, guide ed elenco completo di missioni e bottini su GitHub[/url]
+Qualcosa non va, o c'è una parola che non capisce? Lascia un commento.

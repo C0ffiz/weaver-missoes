@@ -1,7 +1,56 @@
 Weaver Misiones
 
-El camino completo, del primer día al final del juego, en ventanas en tu pantalla.
+[b]El camino completo, del primer día al final del juego, en ventanas en tu pantalla.[/b] Te dice qué hacer ahora, por qué vale la pena y qué te falta, y se marca solo mientras juegas.
 
-Termina los primeros días y se abren tres caminos lado a lado: Supervivencia, Base y Jefes. Cada paso muestra lo que tienes, lo que falta y lo que hay cerca, y se marca solo cuando fabricas, juntas, construyes o vences a un jefe. Escribe tus objetivos y abre la pantalla con los tres caminos. Cada personaje tiene su progreso.
+Solo en tu computadora: funciona en cualquier servidor que permita mods de cliente, y nadie más lo necesita.
 
-[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]
+[h1]Cómo se usa[/h1]
+[b]1. Termina los Primeros días.[/b] Son ocho pasos sencillos, del hacha a la fogata. Después se abren tres caminos lado a lado: [b]Supervivencia[/b], [b]Base[/b] y [b]Jefes[/b]. Síguelos todos o solo el que te guste. ¿Entras en un mundo ya avanzado? Abre la pantalla completa y haz clic en "Marcar todo".
+
+[b]2. Haz clic una vez en la ventana para despertarla.[/b] En reposo ignora el mouse y no estorba en una pelea. Haz clic fuera y vuelve al reposo.
+
+[b]3. En las ventanas[/b]
+[list]
+[*][b]Haz clic en la casilla[/b] para marcar la misión como hecha. Otro clic la desmarca.
+[*][b]Haz clic en la propia misión[/b] para abrir ese objeto en el menú de fabricación del juego. Si no hay nada que fabricar, se abre en la pantalla completa.
+[*][b]2/6[/b] es lo que llevas y lo que necesitas. Un [b]+4[/b] naranja está a tu alrededor, listo para recoger.
+[*]Las flechas de arriba muestran las otras fases. El botón de color de abajo abre la [b]pantalla completa[/b].
+[/list]
+
+[b]4. En la pantalla completa[/b]
+[list]
+[*][b]Haz clic en una imagen[/b] para marcar esa misión como hecha, o para desmarcarla.
+[*][b]Pasa el mouse por una imagen[/b] para leer por qué y cómo. Los jefes muestran lo que sueltan, la probabilidad y para qué sirve. Las recetas muestran qué monstruos sueltan los materiales.
+[*][b]Haz clic en el título de una fase[/b] para verla en la ventana. "Marcar todo" marca la fase entera de una vez.
+[/list]
+
+Casi nunca hace falta hacer clic: la misión se marca sola cuando fabricas, juntas o construyes lo que pide, o cuando el jefe muere cerca de ti.
+
+[h1]Tus propios objetivos[/h1]
+La cuarta ventana es tuya. Haz clic en [b]+ Escribir un objetivo[/b] y escribe:
+[list]
+[*][b]40 maderas[/b]: cuenta lo que llevas
+[*][b]matar 5 arañas[/b]: cuenta las que mueren cerca de ti
+[*][b]cualquier otra cosa[/b]: se queda como recordatorio
+[/list]
+Una lista sugiere objetos, criaturas y recetas mientras escribes. En el menú de fabricación, la listita junto a la receta la añade a tus objetivos.
+
+[h1]Qué incluye[/h1]
+[list]
+[*]Más de 100 misiones, del hacha a los dos finales del juego: la Abominación umbría, en la ruta de las sombras, y el Vástago celestial, en la ruta lunar.
+[*]Misiones propias para cada uno de los 18 personajes. El progreso es del personaje y te acompaña a cualquier mundo.
+[*]Los 11 idiomas del juego.
+[/list]
+
+[h1]A tu gusto[/h1]
+[b]N[/b] oculta y restaura todas las ventanas; puedes cambiar la tecla en las opciones del mod. Arrastra la ventana por el título, cambia su tamaño por la esquina y minimízala con la flecha de arriba a la derecha. Cuando está despierta, los botones de arriba cambian el zoom y la opacidad.
+
+[h1]Conviene saber[/h1]
+[list]
+[*]El juego no les cuenta a los mods de cliente lo que pasa lejos de ti. Si otro jugador vence a un jefe lejos, marca tú la misión.
+[*]Los días y las estaciones son estimaciones para un mundo con las opciones por defecto.
+[*]No hay un orden oficial de jefes. La ruta viene de guías actuales, comprobada en los archivos del juego.
+[/list]
+
+[url=https://github.com/C0ffiz/weaver-missoes]Código, guías y la lista completa de misiones y botines en GitHub[/url]
+¿Algo está mal, o hay una palabra que no entiende? Deja un comentario.
