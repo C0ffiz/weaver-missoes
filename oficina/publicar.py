@@ -185,7 +185,8 @@ def main():
     note = note_of(version) if release else None
     langs = [k for k in new["pagina"] if old.get("pagina", {}).get(k) != new["pagina"][k]]
     use_git = not args.sem_git and (MOD / ".git").exists()
-    if use_git and args.enviar and git("status", "--porcelain"):
+    # item.json fica de fora: um envio interrompido o deixa mudado, e é só rodar de novo
+    if use_git and args.enviar and [x for x in git("status", "--porcelain").splitlines() if not x.endswith("oficina/item.json")]:
         stop("há mudanças fora do git: faça o commit antes, para a etiqueta valer")
 
     print("Item:", old.get("id") or "novo")
@@ -260,9 +261,9 @@ def main():
         git("add", "oficina/item.json")
         if git("status", "--porcelain"):
             git("commit", "-q", "-m", f"Oficina: {version}")
-        if release:
-            git("tag", "-f", "v" + version)
-        git("push", "-q", "origin", "HEAD", *(["v" + version] if release else []))
+        if not git("tag", "-l", "v" + version):
+            git("tag", "v" + version)
+        git("push", "-q", "origin", "HEAD", "v" + version)
         print("GitHub: versão gravada.")
 
 
