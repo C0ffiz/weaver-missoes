@@ -1,0 +1,27 @@
+Weaver Missões
+
+O caminho inteiro, do primeiro dia ao fim do jogo, em janelas na sua tela.
+
+[b]Só no seu computador.[/b] Funciona em qualquer servidor que aceite mods de cliente, e ninguém mais precisa ter.
+
+[h1]O que ele faz[/h1]
+[list]
+[*][b]Três caminhos, lado a lado.[/b] Todo mundo começa pelos primeiros dias. Depois abrem Sobrevivência, Base e Bosses, e você segue os que quiser.
+[*][b]Bosses por rota.[/b] As estações, a rota das sombras até a Abominação Umbral e a rota lunar até o Herdeiro Celestial.
+[*][b]Todo passo tem um porquê.[/b] Ele diz por que e como fazer, o que você tem, o que falta e quanto disso está por perto.
+[*][b]Marca sozinho[/b] quando você fabrica, junta ou constrói algo, ou quando um boss morre perto de você.
+[*][b]Tela cheia com os três caminhos.[/b] Passe o mouse num boss para ver o que ele larga, a chance e para que serve. Numa receita, veja quais monstros largam os materiais.
+[*][b]Passos de cada um dos 18 personagens[/b], além dos comuns. O andamento é de cada personagem.
+[*][b]Os seus objetivos.[/b] Escreva "40 tora" ou "matar 5 aranha" e ele conta para você.
+[*]Fala os 11 idiomas do jogo.
+[/list]
+
+[h1]Bom saber[/h1]
+[list]
+[*][b]N[/b] minimiza e devolve as janelas. Dá para trocar a tecla nas opções do mod, arrastar as janelas e mudar tamanho, zoom e opacidade.
+[*]O jogo não conta aos mods de cliente o que acontece longe de você. Se outro jogador vencer um boss longe, clique no quadrado para marcar.
+[*]Dias e estações são estimativas para um mundo com as opções padrão.
+[*]Não existe uma ordem oficial dos bosses. A rota vem de guias atuais, conferida nos arquivos do jogo.
+[/list]
+
+Código, guias e a lista completa de passos e drops: [url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]. Achou algo errado? Deixe um comentário.

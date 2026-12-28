@@ -68,6 +68,18 @@ Tudo fica em `client_save/weaver_missoes.json`; as listas das versões antigas, 
 
 O serviço `missoes` está em `docs/ECOSYSTEM.md` do Workshop Weaver.
 
+## Publicar uma versão
+
+Com a Steam aberta na conta do autor:
+
+1. Suba `version` em `modinfo.lua` e escreva o que mudou em `oficina/novidades.md`.
+2. Faça o commit.
+3. `python oficina/publicar.py` confere e mostra o que vai; com `--enviar`, publica na Oficina, etiqueta a versão no git e envia ao GitHub.
+
+Só vai para a Oficina o que o jogo usa (`modinfo.lua`, `modmain.lua`, ícone, `images/`, `scripts/`). A página dela é `oficina/`: um texto por idioma em `pagina/`, a capa e as imagens em `telas/`. Editou só isso, rode o mesmo comando sem mudar a versão. O número do item fica em `oficina/item.json`: não apague, ou o próximo envio cria outro.
+
+A cópia da Oficina e uma local podem ficar ligadas juntas: só a primeira trabalha.
+
 ## Testar
 
 Na pasta do [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver): `python tests/game/run.py --mod weaver_missoes`. Roda o mod inteiro contra os scripts do jogo, nos 11 idiomas. Com `--render <pasta>` ele também confere as figuras e salva imagens das telas. Depois de mudar um passo ou um drop, gere as listas de novo: `python guias/gerar_rotas.py`.

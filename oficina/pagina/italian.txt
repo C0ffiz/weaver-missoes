@@ -1,0 +1,7 @@
+Weaver Missioni
+
+L'intero percorso, dal primo giorno alla fine del gioco, in finestre sullo schermo.
+
+Completa i primi giorni e si aprono tre percorsi affiancati: Sopravvivenza, Base e Boss. Ogni passo mostra cosa hai, cosa manca e cosa c'è vicino, e si spunta da solo quando crei, raccogli, costruisci o batti un boss. Scrivi i tuoi obiettivi e apri la schermata con i tre percorsi. Ogni personaggio ha i suoi progressi.
+
+[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]

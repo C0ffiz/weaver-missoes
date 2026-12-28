@@ -1,0 +1,7 @@
+Weaver Quests
+
+Der ganze Weg vom ersten Tag bis zum Spielende in Fenstern auf deinem Bildschirm.
+
+Schließe die ersten Tage ab, dann öffnen sich drei Wege nebeneinander: Überleben, Basis und Bosse. Jeder Schritt zeigt, was du hast, was fehlt und was in der Nähe liegt, und hakt sich ab, wenn du herstellst, sammelst, baust oder einen Boss besiegst. Schreib eigene Ziele und öffne die Ansicht mit den drei Wegen. Jede Figur hat ihren eigenen Fortschritt.
+
+[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]

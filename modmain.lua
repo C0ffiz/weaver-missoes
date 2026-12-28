@@ -8,6 +8,14 @@
 
 local G = GLOBAL
 
+-- A cópia da Oficina e uma local ligadas juntas fariam tudo em dobro (a tecla abriria e fecharia
+-- na mesma hora): só a primeira trabalha. Cada mundo recomeça do zero.
+if G.rawget(G, "WEAVER_MISSOES") ~= nil then
+    print("[Missoes] já há outra cópia ligada: " .. G.WEAVER_MISSOES)
+    return
+end
+G.rawset(G, "WEAVER_MISSOES", modname)
+
 Assets = {}
 for _, name in G.ipairs({ "missoes", "mais", "menos", "caminho", "canto", "feito", "opaco", "sobrevivencia", "base", "bosses",
     "meus", "cadeado", "bola", "seta_e", "seta_d", "seta_b", "seta_c", "sombras", "lunar" }) do

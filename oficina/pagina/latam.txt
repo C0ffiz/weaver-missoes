@@ -1,0 +1,7 @@
+Weaver Misiones
+
+El camino completo, del primer día al final del juego, en ventanas en tu pantalla.
+
+Termina los primeros días y se abren tres caminos lado a lado: Supervivencia, Base y Jefes. Cada paso muestra lo que tienes, lo que falta y lo que hay cerca, y se marca solo cuando fabricas, juntas, construyes o vences a un jefe. Escribe tus objetivos y abre la pantalla con los tres caminos. Cada personaje tiene su progreso.
+
+[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]

@@ -1,0 +1,27 @@
+Weaver Quests
+
+The whole path from your first day to the end of the game, in windows on your screen.
+
+[b]Client only.[/b] It runs on your computer: you can use it on any server that allows client mods, and nobody else needs it.
+
+[h1]What it does[/h1]
+[list]
+[*][b]Three paths, side by side.[/b] Everyone starts with the first days. Then Survival, Base and Bosses open, and you follow the ones you like.
+[*][b]Bosses by route.[/b] The seasons, the shadow route up to the Umbral Abomination and the lunar route up to the Celestial Scion.
+[*][b]Every step has a reason.[/b] It tells you why and how, what you have, what is missing and how much of it is lying nearby.
+[*][b]Checks itself off[/b] when you craft, gather or build something, or when a boss dies near you.
+[*][b]Full map of the three paths.[/b] Hover a boss to see what it drops, the chance and what it is for. Hover a recipe to see which monsters drop the materials.
+[*][b]Steps for each of the 18 characters[/b], on top of the common ones. Progress is saved per character.
+[*][b]Your own goals.[/b] Type "40 log" or "kill 5 spider" and it counts for you.
+[*]Speaks the 11 languages of the game.
+[/list]
+
+[h1]Good to know[/h1]
+[list]
+[*][b]N[/b] minimizes and restores the windows. You can change the key in the mod options, drag the windows and change their size, zoom and opacity.
+[*]The game does not tell client mods what happens far from you. If another player beats a boss away from you, click its square to check it off.
+[*]Days and seasons are estimates for the default world settings.
+[*]There is no official order for the bosses. The route comes from current guides, checked against the game files.
+[/list]
+
+Source code, guides and the full list of steps and drops: [url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]. Found something wrong? Leave a comment.

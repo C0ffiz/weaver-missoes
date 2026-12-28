@@ -1,0 +1,7 @@
+Weaver Quêtes
+
+Tout le chemin, du premier jour à la fin du jeu, dans des fenêtres à l'écran.
+
+Terminez les premiers jours et trois chemins s'ouvrent côte à côte : Survie, Base et Boss. Chaque étape montre ce que vous avez, ce qui manque et ce qui traîne autour, et se coche seule quand vous fabriquez, récoltez, construisez ou battez un boss. Écrivez vos objectifs et ouvrez l'écran des trois chemins. Chaque personnage a sa progression.
+
+[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]

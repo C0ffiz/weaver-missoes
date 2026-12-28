@@ -1,0 +1,7 @@
+Weaver Misje
+
+Cała droga od pierwszego dnia do końca gry w oknach na ekranie.
+
+Ukończ pierwsze dni, a otworzą się obok siebie trzy drogi: Przetrwanie, Baza i Bossowie. Każdy krok pokazuje, co masz, czego brakuje i co leży w pobliżu, i sam się odhacza, gdy coś zrobisz, zbierzesz, zbudujesz lub pokonasz bossa. Zapisuj własne cele i otwórz ekran z trzema drogami. Każda postać ma własne postępy.
+
+[url=https://github.com/C0ffiz/weaver-missoes]GitHub[/url]
