@@ -1,87 +1,89 @@
-# Weaver Missões
+# Weaver Quests
 
-Mod de *Don't Starve Together*: o caminho do primeiro dia ao fim do jogo, em três janelas na tela. Roda só no computador do jogador: entra em qualquer servidor. Fala os 11 idiomas do jogo.
+A *Don't Starve Together* mod: the path from the first day to the end of the game, in three windows on screen. It runs only on the player's computer, so it joins any server. It speaks the game's 11 languages.
 
-**Instalar:** assine na [Oficina Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3865114336). Ou baixe esta pasta para `Don't Starve Together/mods/weaver_missoes` e ligue em *Mods > Mods do cliente*. Faz parte do ecossistema do Workshop Weaver, mas funciona sozinho.
+**Install:** subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865114336). Or download this folder to `Don't Starve Together/mods/weaver_missoes` and turn it on in *Mods > Client Mods*. It is part of the Workshop Weaver ecosystem, but works on its own.
 
-**Por que estas missões:** a pesquisa está em [guias/](guias/README.md), e a lista de todos os passos em [guias/ROTAS.md](guias/ROTAS.md).
+**Why these quests:** the research is in [guias/](guias/README.md), and the list of every step in [guias/ROUTES.md](guias/ROUTES.md).
 
-## Como funciona
+## How it works
 
-- **Primeiros dias, depois três caminhos.** O começo é igual para todos. Quando ele termina, abrem três caminhos que seguem lado a lado, cada um na sua cor: **Sobrevivência** (amarelo), **Base** (verde) e **Bosses** (vermelho). Dá para seguir só um: os bosses são eventos à parte.
-- **Bosses em três rotas.** Estações, o que cada época traz; **Sombras** (roxo), nas cavernas, até a Abominação Umbral; **Lunar** (azul), na superfície, até o Herdeiro Celestial. São os dois finais do jogo, e um não exclui o outro.
-- **Opcional.** O que não é preciso para avançar aparece como opcional.
-- **Andamento do personagem** ("Missões Wolfgang"), não do mundo. Os 18 personagens têm também passos só deles; o que pede habilidade da árvore é opcional e avisa. Dia e estação são estimativas: nada depende deles.
-- **Marca sozinho.** Fabricou, juntou, vestiu, há uma estrutura por perto, a criatura morreu perto ou deixou no chão algo que prova. Vale até para um caminho ainda trancado. O que outro jogador fez longe, o clique marca. O que o jogador desmarca não volta sozinho.
-- **Janelas.** Ficam em fila no topo; arraste pelo título para outro lugar. Passar o mouse não faz nada: um clique ativa a janela (e só isso), outro fora dela a deixa parada. As setas passeiam pelas fases, o canto de baixo muda o tamanho e `⌃` minimiza: sobra o desenho do caminho, com quantos passos faltam. **−**, **+** e a opacidade valem para todas; a 100% o fundo é opaco. `N` minimiza tudo e depois devolve o que estava aberto.
-- **Recursos.** `+4 [figura] 0/4 Tora`: em branco, o que está na mão e na mochila; em laranja, quanto do que falta está em volta, no chão ou para colher (árvore e pedra só entram se você tem a ferramenta). Passe o mouse para ver quanto há nos baús.
-- **Tela cheia.** A faixa de baixo de cada janela a abre: primeiros dias em cima, três raias embaixo, e a dos bosses se abre em sombras e lunar. Clicar num quadrado marca ou desmarca. Com o mouse em cima, a descrição abre num menu lateral, do lado oposto: nos bosses, o que eles largam, com a chance e para que serve; nas outras missões, quem matar para conseguir o material. É lá que se recomeça a campanha e se devolvem as janelas ao lugar.
-- **Seus objetivos.** Uma quarta janela, só do jogador, que começa minimizada. `40 toras` conta o que você tem; `matar 5 aranhas` conta mortes; o resto é lembrete. Enquanto você digita, uma lista mostra o que o texto pode ser (juntar, matar ou fabricar): as setas ou o mouse escolhem, o Enter guarda a linha acesa. Entende plural, artigo e apelido ("madeira", "porco") nos 11 idiomas, e nomes de outro idioma se escritos inteiros. O × apaga.
+- **First days, then three paths.** The beginning is the same for everyone. When it ends, three paths open and go on side by side, each in its own color: **Survival** (yellow), **Base** (green) and **Bosses** (red). You can follow only one: the bosses are events apart.
+- **Bosses in three routes.** Seasons, what each time of year brings; **Shadow** (purple), in the caves, up to the Umbral Abomination; **Lunar** (blue), on the surface, up to the Celestial Scion. Those are the game's two endings, and one does not rule out the other.
+- **Optional.** What is not needed to move on shows up as optional.
+- **The progress belongs to the character** ("Wolfgang's quests"), not to the world. The 18 characters also have steps of their own; the ones that need a skill from the tree are optional and say so. Day and season are estimates: nothing depends on them.
+- **It checks itself off.** You crafted it, gathered it, wore it, there is a structure nearby, the creature died near you or left something on the ground that proves it. It even counts for a path that is still locked. What another player did far away, a click marks. What the player unmarks does not come back by itself.
+- **Windows.** They sit in a row at the top; drag them by the title to another place. Hovering does nothing: one click wakes the window (and only that), another one outside puts it to rest. The arrows go through the stages, the bottom corner changes the size and `⌃` minimizes: what is left is the drawing of the path, with how many steps are missing. **−**, **+** and the opacity apply to all of them; at 100% the background is opaque. `N` minimizes everything and then brings back what was open.
+- **Resources.** `+4 [picture] 0/4 Log`: in white, what is in your hands and in the backpack; in orange, how much of what is missing is around you, on the ground or to be harvested (trees and rocks only count if you have the tool). Hover to see how much there is in the chests.
+- **Full screen.** The strip at the bottom of each window opens it: first days on top, three lanes below, and the bosses' lane splits into shadow and lunar. Clicking a square marks or unmarks it. With the mouse over it, the description opens in a side menu, on the opposite side: for bosses, what they drop, with the chance and what it is for; for the other quests, who to kill to get the material. That is where you restart the campaign and put the windows back in place.
+- **Your goals.** A fourth window, only the player's, which starts minimized. `40 logs` counts what you have; `kill 5 spiders` counts kills; anything else is a reminder. While you type, a list shows what the text may be (gather, kill or craft): the arrows or the mouse choose, Enter saves the lit line. It understands plurals, articles and nicknames ("wood", "pig") in the 11 languages, and names from another language if written in full. The × deletes.
 
-## Onde mexer (`scripts/weaver_missoes/`)
+## Where to make changes (`scripts/weaver_missoes/`)
 
-| Arquivo | O que tem |
+| File | What it has |
 | --- | --- |
-| `campanha.lua` | os passos, só dados; o formato está no topo. Passo novo entra na janela, na tela cheia e na detecção sem mais nada |
-| `personagens.lua` | os passos de cada personagem, e em que fase entram |
-| `drops.lua` | o que cada criatura larga, para que serve e quem larga cada material. As quantidades vêm das tabelas do jogo |
-| `jornada.lua` | andamento por personagem, as rotas, o que está trancado e a fase de cada caminho |
-| `vigia.lua` | o que se marca sozinho |
-| `missoes.lua`, `fontes.lua` | objetivos do jogador e contas |
-| `leitura.lua`, `apelidos.lua` | entende o que o jogador escreve. Os apelidos são gerados: mude `guias/gerar_apelidos.py` |
-| `sugestoes.lua` | a lista que abre enquanto ele digita |
-| `perto.lua` | o que há em volta e quanto rende com certeza |
-| `quadro.lua` | as quatro janelas juntas: fila, dica, zoom, opacidade, tecla |
-| `painel.lua` | uma janela |
-| `tela.lua` | a tela cheia |
-| `comum.lua` | cores dos caminhos, nomes, figuras e a grade de materiais |
-| `textos/<código>.lua` | traduções; a chave é o texto em português |
+| `campanha.lua` | the steps, data only; the format is at the top. A new step goes into the window, the full screen and the detection with nothing else to do |
+| `personagens.lua` | each character's steps, and which stage they go into |
+| `drops.lua` | what each creature drops, what it is for and who drops each material. The amounts come from the game's tables |
+| `jornada.lua` | progress per character, the routes, what is locked and each path's stage |
+| `vigia.lua` | what checks itself off |
+| `missoes.lua`, `fontes.lua` | the player's goals and the counting |
+| `leitura.lua`, `apelidos.lua` | understands what the player writes. The nicknames are generated: change `guias/gerar_apelidos.py` |
+| `sugestoes.lua` | the list that opens while they type |
+| `perto.lua` | what is around and how much it yields for sure |
+| `quadro.lua` | the four windows together: row, tooltip, zoom, opacity, key |
+| `painel.lua` | one window |
+| `tela.lua` | the full screen |
+| `comum.lua` | colors of the paths, names, pictures and the grid of materials |
+| `textos/<code>.lua` | translations; the key is the text in Portuguese |
 
-Nas dicas, `[prefab]` vira o nome que o jogo dá àquilo no idioma do jogador: use em vez de escrever o nome.
+In the hints, `[prefab]` becomes the name the game gives it in the player's language: use that instead of writing the name.
 
-A identidade de um passo é o nome da receita, do item, da criatura ou da figura. Mudar um passo de fase não perde o andamento; trocar o nome, sim.
+A step's identity is the name of the recipe, item, creature or picture. Moving a step to another stage does not lose progress; changing the name does.
 
-O jogo não conta a um mod de cliente o que acontece longe dele: ele só etiqueta (`isdead`) as criaturas que estão carregadas na tela. O Porcosomem do Pesadelo não morre, foge; por isso cada chefe tem também `proof`, os itens que só ele larga.
+The game does not tell a client mod what happens far from it: it only tags (`isdead`) the creatures loaded on screen. The Nightmare Werepig does not die, it runs away; that is why each boss also has `proof`, the items only it drops.
 
-## Escrever objetivos de fora do jogo
+## Writing goals from outside the game
 
-Para IAs e scripts. Grave `client_save/weaver_missoes_entrada.json` (em `Documentos/Klei/DoNotStarveTogether/<conta>/`); com um mundo aberto, o jogo lê em até 4 segundos.
+For AIs and scripts. Write `client_save/weaver_missoes_entrada.json` (in `Documents/Klei/DoNotStarveTogether/<account>/`); with a world open, the game reads it within 4 seconds.
 
 ```json
 {
   "id": "2026-12-26T18:00",
   "by": "claude-code",
   "replace": true,
-  "items": ["Achar bífalos", { "item": "log", "n": 40 }, { "recipe": "heatrock" }, { "kill": "spider", "n": 5 }]
+  "items": ["Find beefalo", { "item": "log", "n": 40 }, { "recipe": "heatrock" }, { "kill": "spider", "n": 5 }]
 }
 ```
 
-- O arquivo pode ter um recado ou uma lista deles (`[ {…}, {…} ]`). Acrescente à lista em vez de gravar por cima: com o jogo fechado, o recado anterior ainda não foi lido.
-- `id`: qualquer texto novo a cada recado. O mesmo `id` não é lido duas vezes.
-- Entram na janela "Seus objetivos". Recados com `mission` ou `world`, do formato antigo, são ignorados.
-- `replace`: troca só o que o mesmo `by` tinha criado e ainda está em aberto. O que o jogador escreveu fica.
-- Nomes de `item`, `recipe` e `kill` são os internos do jogo, em inglês.
+- The file can have one message or a list of them (`[ {…}, {…} ]`). Add to the list instead of writing over it: with the game closed, the previous message has not been read yet.
+- `id`: any new text for each message. The same `id` is not read twice.
+- They go into the "Your goals" window. Messages with `mission` or `world`, from the old format, are ignored.
+- `replace`: replaces only what the same `by` had created and is still open. What the player wrote stays.
+- The names of `item`, `recipe` and `kill` are the game's internal ones, in English.
 
-A roda do mouse chega à câmera por um controle próprio (`CONTROL_ZOOM_IN`), que não passa pelas telas: `modmain.lua` segura o zoom enquanto o mouse está na janela ativa.
+The mouse wheel reaches the camera through a control of its own (`CONTROL_ZOOM_IN`), which does not go through the screens: `modmain.lua` holds the zoom while the mouse is over the active window.
 
-Tudo fica em `client_save/weaver_missoes.json`; as listas das versões antigas, em `old_lists`, sem aparecer no jogo; o andamento da campanha, em `camp.<personagem>.done`. Leia à vontade (pule o cabeçalho antes do primeiro `{`), mas não edite: o jogo grava por cima.
+Everything is kept in `client_save/weaver_missoes.json`; the lists from old versions, in `old_lists`, without showing in the game; the campaign's progress, in `camp.<character>.done`. Read it as much as you like (skip the header before the first `{`), but do not edit it: the game writes over it.
 
-## Para outros mods
+## For other mods
 
-O serviço `missoes` está em `docs/ECOSYSTEM.md` do Workshop Weaver.
+The `missoes` service is described in Workshop Weaver's `docs/ECOSYSTEM.md`.
 
-## Publicar uma versão
+## Publishing a version
 
-Com a Steam aberta na conta do autor:
+With Steam open on the author's account:
 
-1. Suba `version` em `modinfo.lua` e escreva o que mudou em `oficina/novidades.md`.
-2. Faça o commit.
-3. `python oficina/publicar.py` confere e mostra o que vai; com `--enviar`, publica na Oficina, etiqueta a versão no git e envia ao GitHub.
+1. Raise `version` in `modinfo.lua` and write what changed in `oficina/novidades.md`.
+2. Commit.
+3. `python oficina/publicar.py` checks and shows what will go; with `--enviar`, it publishes to the Workshop, tags the version in git and pushes to GitHub.
 
-Só vai para a Oficina o que o jogo usa (`modinfo.lua`, `modmain.lua`, ícone, `images/`, `scripts/`). A página dela é `oficina/`: um texto por idioma em `pagina/`, a capa e as imagens em `telas/`. Editou só isso, rode o mesmo comando sem mudar a versão. O número do item fica em `oficina/item.json`: não apague, ou o próximo envio cria outro.
+Only what the game uses goes to the Workshop (`modinfo.lua`, `modmain.lua`, icon, `images/`, `scripts/`). Its page is `oficina/`: one text per language in `pagina/`, the cover and the screenshots in `telas/`. If you only edited that, run the same command without changing the version. The item's number is in `oficina/item.json`: do not delete it, or the next upload creates another one.
 
-A cópia da Oficina e uma local podem ficar ligadas juntas: só a primeira trabalha.
+The Workshop copy and a local one can be on together: only the first one works.
 
-## Testar
+## Testing
 
-Na pasta do [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver): `python tests/game/run.py --mod weaver_missoes`. Roda o mod inteiro contra os scripts do jogo, nos 11 idiomas. Com `--render <pasta>` ele também confere as figuras e salva imagens das telas. Depois de mudar um passo ou um drop, gere as listas de novo: `python guias/gerar_rotas.py`. Frase que devia ser entendida e não foi: ponha em `tests/frases.lua`.
+In the [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver) folder: `python tests/game/run.py --mod weaver_missoes`. It runs the whole mod against the game's scripts, in the 11 languages. With `--render <folder>` it also checks the pictures and saves images of the screens. After changing a step or a drop, generate the lists again: `python guias/gerar_rotas.py`. A sentence that should have been understood and was not: put it in `tests/frases.lua`.
+
+The code, its comments and the texts it translates from are in Portuguese; the documentation is in English.
