@@ -196,7 +196,10 @@ local function build()
             for _, kind in ipairs({ "item", "kill" }) do
                 local e = kinds[kind][prefab]
                 for name in (e ~= nil and all or ""):gmatch("[^|]+") do
-                    add(e, name, true, code ~= lang.code)
+                    -- o inglês é a língua da wiki: "3 pigs" vale em qualquer idioma, mas só igual,
+                    -- senão "3 rotas" viraria comida podre ("rot")
+                    local foreign = code ~= lang.code
+                    add(e, name, true, foreign, foreign and code == "en" and #fold(name) == 3)
                 end
             end
         end

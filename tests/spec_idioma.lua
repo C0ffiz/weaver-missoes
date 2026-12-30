@@ -120,6 +120,15 @@ T.test("frases de jogador neste idioma: plural, caso, artigo e apelido", functio
         local p, n, kind = F.parse(s)
         T.eq(p ~= nil and kind .. " " .. p .. " " .. n or "-", want, s)
     end
+    -- em inglês, como na wiki, vale em todos os idiomas, até a palavra de três letras
+    for s, want in pairs({
+        ["kill 3 pigs"] = "kill pigman 3", ["kill the pig"] = "kill pigman 1", ["kill 3 bats"] = "kill bat 3", ["kill 5 bees"] = "kill bee 5", ["kill 4 dogs"] = "kill hound 4",
+        ["kill 2 cats"] = "kill catcoon 2", ["kill 5 spiders"] = "kill spider 5", ["6 eggs"] = "item bird_egg 6", ["40 logs"] = "item log 40",
+        ["3 pigarros"] = "-", ["kill 2 apex"] = "-", ["Dia 3"] = "-",
+    }) do
+        local p, n, kind = F.parse(s)
+        T.eq(p ~= nil and kind .. " " .. p .. " " .. n or "-", want, s)
+    end
     -- o que a lista grava quando o jogador escolhe tem de ser entendido de novo se ele editar
     for _, prefab in ipairs({ "spider", "deerclops", "pigman", "hound", "moose", "beequeen", "spider_warrior" }) do
         local name
@@ -218,12 +227,13 @@ T.test("tela cheia: os textos cabem nos seus lugares e no menu lateral", functio
         return y
     end
     local U = require("weaver_missoes/comum")
+    -- sem --render a largura das letras é estimada, e um texto pode ganhar uma linha que não existe
     local function describe(s, mine)
         for _, n in ipairs(s.nodes) do
             if not mine or n.p.char ~= nil then
                 s:Describe(n)
                 cut(s.side, n.p.id)
-                T.ok(low(s.side) > -636, n.p.id .. ": passa do fim do menu")
+                T.ok(low(s.side) > (HOST.shots and -636 or -660), n.p.id .. ": passa do fim do menu")
                 T.eq(table.contains(H.texts(s.side), L.tr(n.p.kill == "sharkboi" and "O que ele dá em troca de peixes" or "O que larga")), n.p.kill ~= nil, n.p.id)
                 -- nenhum monstro ficou de fora por falta de espaço
                 local items = { n.p.have }

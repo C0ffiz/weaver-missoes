@@ -84,6 +84,6 @@ The Workshop copy and a local one can be on together: only the first one works.
 
 ## Testing
 
-In the [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver) folder: `python tests/game/run.py --mod weaver_missoes`. It runs the whole mod against the game's scripts, in the 11 languages. With `--render <folder>` it also checks the pictures and saves images of the screens. After changing a step or a drop, generate the lists again: `python guias/gerar_rotas.py`. A sentence that should have been understood and was not: put it in `tests/frases.lua`.
+In the [Workshop Weaver](https://github.com/C0ffiz/dst-workshop-weaver) folder: `python tests/game/run.py --mod weaver_missoes`. It runs the whole mod against the game's scripts, in the 11 languages. With `--render <folder>` it uses the game's own names, letters and pictures, and saves images of the screens; without it, the names are always in English and the widths are estimates, so run it with `--render` before publishing. After changing a step or a drop, generate the lists again: `python guias/gerar_rotas.py`. A sentence that should have been understood and was not: put it in `tests/frases.lua`.
 
 The code, its comments and the texts it translates from are in Portuguese; the documentation is in English.

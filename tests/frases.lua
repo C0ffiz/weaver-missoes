@@ -8,7 +8,7 @@ return {
         ["matar 5 aranhas"] = "kill spider 5", ["mate aranha"] = "kill spider 1", ["5 aranhas"] = "kill spider 5", ["matar cervoclope"] = "kill deerclops 1", ["matar o cervoclope"] = "kill deerclops 1",
         ["matar 5 cães de caça"] = "kill hound 5", ["matar 5 cachorros"] = "kill hound 5", ["matar 5 porcos"] = "kill pigman 5", ["matar galce"] = "kill moose 1", ["matar 2 galces"] = "kill moose 2",
         ["matar 3 aranhas guerreiras"] = "kill spider_warrior 3", ["quero matar 5 aranhas"] = "kill spider 5", ["vencer a libélula"] = "kill dragonfly 1", ["matar 10 abelhas"] = "kill bee 10",
-        ["matar 5 aranhas e 3 porcos"] = "-", ["matar o tempo"] = "-", ["Dia 40"] = "-", ["3 coisas quaisquer"] = "-", ["Achar o pântano"] = "-", ["tora"] = "-", ["2 baús"] = "-", ["Falar com 3 amigos"] = "-", ["Esperar 3 dias"] = "-", ["Voltar no dia 12"] = "-", ["Base 2"] = "-", ["Usar 2 pontos da árvore"] = "-", ["Marcar 4 cantos"] = "-", ["40"] = "-", ["matar"] = "-",
+        ["matar 5 aranhas e 3 porcos"] = "-", ["matar o tempo"] = "-", ["Dia 40"] = "-", ["3 coisas quaisquer"] = "-", ["Achar o pântano"] = "-", ["tora"] = "-", ["2 baús"] = "-", ["Falar com 3 amigos"] = "-", ["Esperar 3 dias"] = "-", ["3 rotas"] = "-", ["3 pigs"] = "kill pigman 3", ["matar 3 pigs"] = "kill pigman 3", ["Voltar no dia 12"] = "-", ["Base 2"] = "-", ["Usar 2 pontos da árvore"] = "-", ["Marcar 4 cantos"] = "-", ["40"] = "-", ["matar"] = "-",
     },
     en = {
         ["40 log"] = "item log 40", ["gather 40 logs"] = "item log 40", ["40 wood"] = "item log 40", ["10 berry"] = "item berries 10", ["10 pig skins"] = "item pigskin 10", ["2 gold"] = "item goldnugget 2",

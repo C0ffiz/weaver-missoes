@@ -28,7 +28,7 @@ local L = locale ~= nil and (TEXT[locale] or TEXT[ALIAS[locale]]) or TEXT.en
 name = L[1]
 description = L[2]
 author = "C0FFiz"
-version = "0.7.0"
+version = "0.7.1"
 
 api_version = 10
 dst_compatible = true
