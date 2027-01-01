@@ -284,6 +284,17 @@ AddClassPostConstruct("widgets/redux/craftingmenu_details", function(details)
     end
 end)
 
+-- O jogo só acompanha as versões dos mods enviados pelo programa da Klei, e este foi enviado de outro jeito: sem isto, a
+-- versão nova só viria quando a Steam percebesse. Se não houver uma, nada é baixado. No menu, este mod não lê mais arquivo
+-- nenhum: a Steam pode trocá-los sem misturar duas versões.
+AddClassPostConstruct("screens/redux/multiplayermainscreen", function()
+    G.staticScheduler:ExecuteInTime(5, function()
+        safe("versão nova", function()
+            if G.TheWorld == nil and G.IsWorkshopMod(modname) and G.TheSim:IsLoggedOn() then G.TheSim:UpdateWorkshopMod(modname) end
+        end)
+    end)
+end)
+
 if KEY ~= nil and KEY ~= "" then
     G.TheInput:AddKeyUpHandler(G.rawget(G, KEY), function()
         local player = G.ThePlayer
