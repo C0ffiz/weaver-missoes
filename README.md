@@ -2,7 +2,7 @@
 
 A *Don't Starve Together* mod: the path from the first day to the end of the game, in three windows on screen. It runs only on the player's computer, so it joins any server. It speaks the game's 11 languages.
 
-**Install:** subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865114336). Or download this folder to `Don't Starve Together/mods/weaver_missoes` and turn it on in *Mods > Client Mods*. It is part of the Workshop Weaver ecosystem, but works on its own.
+**Install:** subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865114336) and turn it on in *Mods > Client Mods*. It is part of the Workshop Weaver ecosystem, but works on its own.
 
 **Why these quests:** the research is in [guias/](guias/README.md), and the list of every step in [guias/ROUTES.md](guias/ROUTES.md).
 
